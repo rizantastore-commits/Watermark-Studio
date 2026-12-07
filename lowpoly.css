@@ -1,0 +1,240 @@
+/* =====================================================================
+   LOWPOLY — style bawaan (latar putih, bidang bersudut/faceted)
+   Aktif kalau <html data-skin="lowpoly"> (dipasang theme.js saat template "Lowpoly" dipilih).
+   Dimuat PALING AKHIR. Mau ganti warna? Ubah 6 variabel di blok "TOKEN" saja.
+   ===================================================================== */
+
+/* ---------- TOKEN: ubah di sini ---------- */
+html[data-skin="lowpoly"][data-pal="lowpoly"]{
+  --bg:#ffffff;
+  --ink:#16283b;      /* teks utama (biru malam) */
+  --mut:#5f7287;      /* teks pendamping */
+  --p:#0e8fb0;        /* aksen utama (teal) */
+  --p2:#4cc3dc;       /* aksen terang */
+  --pd:#09708c;       /* aksen gelap (teks & ikon) */
+  --pdk-s:#07627b;    /* sisi gelap tombol */
+
+  --panel:rgba(255,255,255,.92);--solid:#ffffff;--soft:#eef5f9;--line:#d3e1ea;--dot:transparent;
+  --shadow:0 10px 26px -16px rgba(9,80,110,.38);
+  --chunk:0 3px 0 #c6d8e3;--chunkp:0 3px 0 var(--pdk);
+  --onp:#ffffff;--ring:rgba(14,143,176,.34);--b1:#bfe6f0;--b2:#dff1f7;
+  --heart:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 10-9 10-9-10z' fill='%230e8fb0' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round' paint-order='stroke'/%3E%3C/svg%3E");
+  --heart-s:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l9 10-9 10-9-10z' fill='%230e8fb0'/%3E%3C/svg%3E");
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230e8fb0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+/* bidang tombol aktif: dipakai semua tema */
+html[data-skin="lowpoly"]{
+  --pdk:var(--pdk-s,var(--pd));
+  --facet:linear-gradient(115deg,var(--p) 0 56%,var(--pd) 56% 100%);
+  --facet-hi:linear-gradient(160deg,rgba(255,255,255,.22) 0 34%,transparent 34.5%);
+}
+
+/* ---------- Latar: mesh segitiga halus, tanpa blob & hiasan ♡ ---------- */
+html[data-skin="lowpoly"] body{background-image:url(lowpoly-neutral.svg);background-size:720px 720px;background-attachment:fixed}
+html[data-skin="lowpoly"][data-theme="dark"] body{background-image:none}
+html[data-skin="lowpoly"][data-pal="lowpoly"] body{background-color:#fff;background-image:url(lowpoly-bg.svg)}
+html[data-skin="lowpoly"] .blob,
+html[data-skin="lowpoly"] .deco{display:none}
+
+/* ---------- Panel besar: sudut tajam kecil + 2 segitiga di pojok ---------- */
+html[data-skin="lowpoly"] .top,
+html[data-skin="lowpoly"] .stage,
+html[data-skin="lowpoly"] .tabs,
+html[data-skin="lowpoly"] .secs{
+  border-width:2px;border-radius:6px;backdrop-filter:none;-webkit-backdrop-filter:none;
+  background:
+    linear-gradient(225deg,color-mix(in srgb,var(--p) 16%,transparent) 0 30px,transparent 30.5px),
+    linear-gradient(45deg,color-mix(in srgb,var(--p2) 14%,transparent) 0 20px,transparent 20.5px),
+    var(--panel);
+}
+/* header = pita lowpoly lebih tegas */
+html[data-skin="lowpoly"] .top,
+html[data-skin="lowpoly"] .top,
+html[data-skin="lowpoly"] .atop{
+  background:
+    linear-gradient(115deg,transparent 0 46%,color-mix(in srgb,var(--p) 12%,transparent) 46% 72%,transparent 72%),
+    linear-gradient(245deg,color-mix(in srgb,var(--p) 18%,transparent) 0 26%,transparent 26.4%),
+    var(--panel);
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+}
+html[data-skin="lowpoly"][data-pal="lowpoly"] .top,
+html[data-skin="lowpoly"][data-pal="lowpoly"] .atop{background:url(lowpoly-hero.svg) center/cover no-repeat,var(--panel);border-color:#bcdde8}
+html[data-skin="lowpoly"] .atop{border-radius:6px}
+
+/* logo & avatar: segi enam */
+html[data-skin="lowpoly"] .mark,
+html[data-skin="lowpoly"] .gmark,
+html[data-skin="lowpoly"] .mico{
+  border:0;border-radius:0;transform:none;box-shadow:none;animation:none;
+  background:var(--facet-hi),var(--facet);color:var(--onp);
+  clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);
+}
+html[data-skin="lowpoly"] .mark:hover{transform:scale(1.06)}
+html[data-skin="lowpoly"] .av{
+  border-radius:0;background:var(--facet-hi),var(--facet);color:var(--onp);
+  clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%);
+}
+
+/* ---------- Teks & penanda ---------- */
+html[data-skin="lowpoly"] .ttl h1{background:linear-gradient(90deg,var(--ink),var(--pd));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-skin="lowpoly"] .ttl p{font-family:inherit;font-weight:600;font-size:12.5px;line-height:1.3;color:var(--pd)}
+html[data-skin="lowpoly"] .ttl p::after{content:""}
+html[data-skin="lowpoly"] h4::before{content:"";display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--p);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);vertical-align:0}
+html[data-skin="lowpoly"] .pre button::before{content:"";display:inline-block;width:9px;height:9px;margin-right:9px;background:var(--p);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+html[data-skin="lowpoly"] #toast::before{content:"◆ "}
+html[data-skin="lowpoly"] .pl li::before{content:"◆";font-size:.8em}
+
+/* ---------- Tombol ---------- */
+html[data-skin="lowpoly"] .btn,
+html[data-skin="lowpoly"] select{border-width:2px;border-radius:5px}
+html[data-skin="lowpoly"] .btn.pri,
+html[data-skin="lowpoly"] .upg,
+html[data-skin="lowpoly"] .tabs button.on,
+html[data-skin="lowpoly"] .subs button.on,
+html[data-skin="lowpoly"] .chips button.on,
+html[data-skin="lowpoly"] .pos button.on,
+html[data-skin="lowpoly"] .seg button.on,
+html[data-skin="lowpoly"] .pill.on,
+html[data-skin="lowpoly"] #toast,
+html[data-skin="lowpoly"] .badge.pr{
+  background:var(--facet-hi),var(--facet);color:var(--onp);border-color:transparent;
+}
+html[data-skin="lowpoly"] .btn.pri,
+html[data-skin="lowpoly"] .upg,
+html[data-skin="lowpoly"] .tabs button.on{box-shadow:0 3px 0 var(--pdk)}
+html[data-skin="lowpoly"] .btn.pri:hover{box-shadow:0 5px 0 var(--pdk)}
+html[data-skin="lowpoly"] .btn.pri:active{box-shadow:0 1px 0 var(--pdk)}
+html[data-skin="lowpoly"] .subs button.on,
+html[data-skin="lowpoly"] .chips button.on,
+html[data-skin="lowpoly"] .pos button.on,
+html[data-skin="lowpoly"] .seg button.on{box-shadow:0 2px 0 var(--pdk)}
+html[data-skin="lowpoly"] .tabs button,
+html[data-skin="lowpoly"] .subs button,
+html[data-skin="lowpoly"] .chips button,
+html[data-skin="lowpoly"] .pre button,
+html[data-skin="lowpoly"] .pos button,
+html[data-skin="lowpoly"] .seg button,
+html[data-skin="lowpoly"] .pill{border-radius:5px}
+html[data-skin="lowpoly"] .chips.em button{border-radius:5px}
+html[data-skin="lowpoly"] .tabs button:hover{background:var(--soft)}
+html[data-skin="lowpoly"] .tabs button.on:hover{background:var(--facet-hi),var(--facet)}
+html[data-skin="lowpoly"] .tabs button.on .i{animation:none}
+html[data-skin="lowpoly"] #toast{border:0;border-radius:5px;box-shadow:0 8px 20px -8px rgba(9,80,110,.6)}
+html[data-skin="lowpoly"] .ib,
+html[data-skin="lowpoly"] .mini{border-width:2px;border-radius:7px}
+html[data-skin="lowpoly"] .mini{border-radius:6px}
+
+/* ---------- Form ---------- */
+html[data-skin="lowpoly"] .f select,
+html[data-skin="lowpoly"] .f input[type=text],
+html[data-skin="lowpoly"] .f textarea,
+html[data-skin="lowpoly"] input[type=color]{border-width:2px;border-radius:5px}
+html[data-skin="lowpoly"] .f>span b{border-radius:4px;background:var(--soft);color:var(--pd)}
+html[data-skin="lowpoly"] input[type=range]::-webkit-slider-runnable-track{border-radius:2px;height:6px;background:linear-gradient(90deg,var(--p2),var(--line));box-shadow:none}
+html[data-skin="lowpoly"] input[type=range]::-moz-range-track{border-radius:2px;height:6px;background:linear-gradient(90deg,var(--p2),var(--line))}
+html[data-skin="lowpoly"] input[type=range]::-webkit-slider-thumb{margin-top:-12px;filter:drop-shadow(0 2px 2px rgba(9,80,110,.4))}
+html[data-skin="lowpoly"] .chk{border-radius:6px}
+html[data-skin="lowpoly"] .chk input{border-radius:4px}
+html[data-skin="lowpoly"] .chk input::after{border-radius:3px;box-shadow:0 2px 4px rgba(9,80,110,.3)}
+html[data-skin="lowpoly"] .chk input:checked{background:var(--facet)}
+html[data-skin="lowpoly"] .note{border-radius:6px;border-style:solid;border-width:2px;border-left:5px solid var(--p2);background:var(--soft)}
+html[data-skin="lowpoly"] .empty{border-radius:6px;border-width:2px}
+
+/* ---------- Preview, thumbnail, daftar ---------- */
+html[data-skin="lowpoly"] .cv{border-radius:6px;border:2px solid var(--line)}
+html[data-skin="lowpoly"] canvas{filter:drop-shadow(0 8px 14px rgba(9,80,110,.25))}
+html[data-skin="lowpoly"] .th{border-radius:6px;border-width:2px}
+html[data-skin="lowpoly"] .th b{border-radius:3px;background:var(--pd);color:#fff}
+html[data-skin="lowpoly"] .th.on{box-shadow:0 0 0 3px var(--ring)}
+html[data-skin="lowpoly"] .it,
+html[data-skin="lowpoly"] .tpl{border-radius:6px}
+html[data-skin="lowpoly"] .it.on{box-shadow:0 0 0 3px var(--ring)}
+html[data-skin="lowpoly"] .itm img{border-radius:4px;border-width:2px}
+
+/* ---------- Layar penuh & jendela popup ---------- */
+html[data-skin="lowpoly"] .ov{background:rgba(12,32,50,.92)}
+html[data-skin="lowpoly"] .ovs img{border-radius:6px;border-width:3px}
+html[data-skin="lowpoly"] .ovc{border-radius:5px}
+html[data-skin="lowpoly"] #set,
+html[data-skin="lowpoly"] .mdl,
+html[data-skin="lowpoly"] .modal{background:rgba(12,32,50,.45)}
+html[data-skin="lowpoly"] .mcard{border-radius:8px;border-width:2px;
+  background:linear-gradient(225deg,color-mix(in srgb,var(--p) 16%,transparent) 0 40px,transparent 40.5px),var(--solid)}
+@media(max-width:640px){html[data-skin="lowpoly"] .mcard.wset{border-radius:12px 12px 0 0}}
+
+/* ---------- Pengaturan tema ---------- */
+html[data-skin="lowpoly"] .tpb{border-radius:6px;border-width:2px}
+html[data-skin="lowpoly"] .tpb i{border-radius:0;border:0;clip-path:polygon(25% 4%,75% 4%,100% 50%,75% 96%,25% 96%,0 50%)}
+html[data-skin="lowpoly"] .tpb[aria-pressed="true"]::after{border-radius:3px}
+html[data-skin="lowpoly"] .tlock{border-radius:3px;background:var(--facet)}
+html[data-skin="lowpoly"] .sac{border-radius:6px}
+
+/* ---------- Kasir, toko, admin, pengumuman (kartu & chip umum) ---------- */
+html[data-skin="lowpoly"] .tk-card,
+html[data-skin="lowpoly"] .tk-tile,
+html[data-skin="lowpoly"] .st,
+html[data-skin="lowpoly"] .pcard,
+html[data-skin="lowpoly"] .an{border-radius:6px}
+html[data-skin="lowpoly"] .tk-seg,
+html[data-skin="lowpoly"] #vt,
+html[data-skin="lowpoly"] #dvt{border-radius:6px}
+html[data-skin="lowpoly"] .tk-seg button,
+html[data-skin="lowpoly"] #vt button,
+html[data-skin="lowpoly"] #dvt button{border-radius:5px}
+html[data-skin="lowpoly"] .st.hl{background:linear-gradient(135deg,rgba(14,143,176,.14),transparent)}
+html[data-skin="lowpoly"] .an-cta{border-radius:5px;box-shadow:0 3px 0 var(--pdk)}
+
+/* ---------- Sisa warna pink yang tertanam di CSS lain ---------- */
+html[data-skin="lowpoly"] .gmark,
+html[data-skin="lowpoly"] .mico,
+html[data-skin="lowpoly"] .upg{box-shadow:none}
+html[data-skin="lowpoly"] .upg{box-shadow:0 3px 0 var(--pdk)}
+html[data-skin="lowpoly"] input:focus,
+html[data-skin="lowpoly"] select:focus,
+html[data-skin="lowpoly"] textarea:focus{box-shadow:0 0 0 4px var(--ring)!important}
+html[data-skin="lowpoly"] .tk-rec.ex .tk-pg i{background:var(--pd)}
+html[data-skin="lowpoly"] ::selection{background:rgba(14,143,176,.25)}
+
+/* panel yang tembus jadi kabur di HP: pakai putih penuh biar terbaca */
+@media(max-width:899px){
+  html[data-skin="lowpoly"] .top,
+  html[data-skin="lowpoly"] .stage,
+  html[data-skin="lowpoly"] .tabs,
+  html[data-skin="lowpoly"] .secs{border-radius:5px}
+}
+
+/* ---------- Halaman login (gate) ---------- */
+html[data-skin="lowpoly"] .gate{
+  background:
+    linear-gradient(135deg,color-mix(in srgb,var(--p) 13%,transparent) 0 24%,transparent 24.4%),
+    linear-gradient(315deg,color-mix(in srgb,var(--p2) 17%,transparent) 0 20%,transparent 20.4%),
+    url(lowpoly-neutral.svg) 0 0/720px 720px,var(--bg);
+}
+html[data-skin="lowpoly"][data-pal="lowpoly"] .gate{background-image:
+    linear-gradient(135deg,rgba(14,143,176,.13) 0 24%,transparent 24.4%),
+    linear-gradient(315deg,rgba(76,195,220,.17) 0 20%,transparent 20.4%),url(lowpoly-bg.svg);background-size:auto,auto,720px 720px}
+html[data-skin="lowpoly"] .fl,
+html[data-skin="lowpoly"] .spark{display:none}
+html[data-skin="lowpoly"] .ghero h2 em{background:linear-gradient(transparent 64%,rgba(14,143,176,.2) 0)}
+html[data-skin="lowpoly"] .gfeat li,
+html[data-skin="lowpoly"] .gperk,
+html[data-skin="lowpoly"] .demo,
+html[data-skin="lowpoly"] .gerr{border-radius:5px}
+html[data-skin="lowpoly"] .gfeat li{border-width:2px}
+html[data-skin="lowpoly"] .gerr{background:#fde7ea;color:#a3213c}
+html[data-skin="lowpoly"] .gcard{border-radius:8px;border-width:2px;
+  background:linear-gradient(225deg,color-mix(in srgb,var(--p) 18%,transparent) 0 56px,transparent 56.5px),linear-gradient(45deg,color-mix(in srgb,var(--p2) 14%,transparent) 0 34px,transparent 34.5px),var(--solid)}
+html[data-skin="lowpoly"] .btn.big{border-radius:6px}
+html[data-skin="lowpoly"] .mock{border-radius:6px;box-shadow:0 18px 32px -16px rgba(9,80,110,.45)}
+html[data-skin="lowpoly"] .mph{border-radius:3px;background:url(lowpoly-hero.svg) center/cover no-repeat,#cfe9f2}
+html[data-skin="lowpoly"] .m2 .mph{background:
+  linear-gradient(150deg,#9fd0ea 0 38%,#7fbde0 38% 70%,#c6e4f3 70% 100%)}
+html[data-skin="lowpoly"] .msun{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);opacity:.9}
+html[data-skin="lowpoly"] .mtile{color:#0b5a70;opacity:.4}
+html[data-skin="lowpoly"] .eye{border-radius:5px}
+html[data-skin="lowpoly"] .str i{border-radius:1px}
+html[data-skin="lowpoly"] .seg,
+html[data-skin="lowpoly"] .tabs.seg,
+html[data-skin="lowpoly"] .gtabs{border-radius:6px}
+html[data-skin="lowpoly"] .seg button{border-radius:4px}

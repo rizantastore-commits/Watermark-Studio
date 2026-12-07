@@ -5,7 +5,7 @@
   background:linear-gradient(120deg,var(--tint),transparent 70%),var(--solid);border:2px solid var(--line);border-radius:22px;
   box-shadow:var(--chunk),0 12px 26px -16px var(--ac);animation:anin .4s cubic-bezier(.3,1.4,.5,1)}
 .an::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:5px;border-radius:0 6px 6px 0;background:linear-gradient(var(--ac),var(--ac2))}
-.an.promo{--ac:var(--p);--ac2:var(--p2);--tint:rgba(255,79,154,.12)}
+.an.promo{--ac:var(--p);--ac2:var(--p2);--tint:color-mix(in srgb,var(--p,#ff4f9a) 12%,transparent)}
 .an.update{--ac:#2fcf96;--ac2:#8cf0cc;--tint:rgba(63,217,160,.15)}
 .an.maint{--ac:#f2a33a;--ac2:#ffd08a;--tint:rgba(242,163,58,.2)}
 .an.maint::after{content:"";position:absolute;left:22px;right:22px;top:0;height:4px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(135deg,#f2a33a 0 9px,#ffe0aa 9px 18px)}
@@ -40,10 +40,10 @@
 .an-cd.hot{color:#b0204d;background:#ffe1e8;border-color:#f6b1c3}
 .an.maint .an-cd{color:#7a4a00;background:#fff0cf;border-color:#f2d58c}
 .an-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;margin-top:10px;padding:0 18px;font:600 14px Fredoka,Nunito,sans-serif;text-decoration:none;color:var(--onp,#fff);
-  background:linear-gradient(135deg,var(--p),var(--p2));border:2px solid transparent;border-radius:15px;box-shadow:0 3px 0 var(--pdk,#e0407f);cursor:pointer}
+  background:linear-gradient(135deg,var(--p),var(--p2));border:2px solid transparent;border-radius:15px;box-shadow:0 3px 0 var(--pdk,var(--pdk,#e0407f));cursor:pointer}
 .an-cta::after{content:"→";font-size:15px;transition:transform .2s}
 .an-cta:hover::after{transform:translateX(3px)}
-.an-cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pdk,#e0407f)}
+.an-cta:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pdk,var(--pdk,#e0407f))}
 .an.promo .an-cta::before{content:"";position:absolute;top:0;bottom:0;width:36px;left:-50px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:anshine 3.4s ease-in-out infinite}
 @keyframes anshine{0%,55%{left:-50px}100%{left:120%}}
 .an-x{flex:none;width:34px;height:34px;margin:-4px -6px 0 0;border-radius:50%;border:2px solid var(--line);background:var(--soft);color:var(--pd);font-weight:800;cursor:pointer;transition:transform .15s,background .2s}
@@ -134,7 +134,7 @@
 .an-pv .an{animation:none}
 .ed textarea{width:100%;min-height:112px;resize:vertical;line-height:1.45}
 .ed input[type=datetime-local]{width:100%;height:44px;padding:0 12px;font:inherit;font-weight:700;color:var(--ink);background:var(--solid);border:2.5px solid var(--line);border-radius:16px}
-.ed input[type=datetime-local]:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 4px rgba(255,79,154,.18)}
+.ed input[type=datetime-local]:focus{border-color:var(--p);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--p,#ff4f9a) 18%,transparent)}
 .an-cnt{justify-self:end;font-size:11.5px}
 .an-cnt.warn{color:#b0204d;font-weight:800}
 .an-tl{display:flex;flex-wrap:wrap;gap:6px}
@@ -143,7 +143,7 @@
 .an-tl .sp{flex:1}
 .an-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .an-tb{--ac:#4a9bf0;--tint:rgba(74,155,240,.14);display:flex;align-items:center;gap:9px;min-width:0;padding:9px 10px;text-align:left;font:inherit;color:var(--ink);background:var(--solid);border:2px solid var(--line);border-radius:16px;cursor:pointer;transition:transform .15s,border-color .2s,background .2s}
-.an-tb.promo{--ac:var(--p);--tint:rgba(255,79,154,.13)}.an-tb.update{--ac:#2fcf96;--tint:rgba(63,217,160,.16)}.an-tb.maint{--ac:#f2a33a;--tint:rgba(242,163,58,.2)}
+.an-tb.promo{--ac:var(--p);--tint:color-mix(in srgb,var(--p,#ff4f9a) 13%,transparent)}.an-tb.update{--ac:#2fcf96;--tint:rgba(63,217,160,.16)}.an-tb.maint{--ac:#f2a33a;--tint:rgba(242,163,58,.2)}
 .an-tb i{flex:none;width:34px;height:34px;display:grid;place-items:center;font-style:normal;font-size:17px;border-radius:12px;background:var(--tint)}
 .an-tb span{display:grid;min-width:0;font:600 13.5px/1.2 Fredoka,sans-serif}
 .an-tb small{font:700 11px/1.2 Nunito,sans-serif}

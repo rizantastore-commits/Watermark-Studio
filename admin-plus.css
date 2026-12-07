@@ -9,7 +9,7 @@ body.adminpg{--bnh:64px}
 .bnav{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:6px;background:var(--panel);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:2.5px solid var(--line);border-radius:22px;box-shadow:var(--chunk)}
 .bnav button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 8px;font:600 14px Fredoka,Nunito,sans-serif;color:var(--mut);background:transparent;border:0;border-radius:16px;cursor:pointer}
 .bnav button i{font-style:normal;font-size:18px}
-.bnav button.on{color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 3px 0 #e0407f}
+.bnav button.on{color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 3px 0 var(--pdk,#e0407f)}
 .bnav em{position:absolute;top:2px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;font:700 11px/18px Fredoka,sans-serif;font-style:normal;text-align:center;color:#fff;background:#e0384f}
 .bnav [hidden]{display:none}
 
@@ -39,7 +39,7 @@ body.adminpg{--bnh:64px}
 .mm-ck{position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;z-index:1}
 .mm-ck input{width:22px;height:22px;accent-color:var(--p);margin:0}
 .mm-top .mi{padding-right:34px}
-.bulk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bnh) + 14px + env(safe-area-inset-bottom,0px));z-index:40;width:min(560px,calc(100% - 24px));display:grid;gap:8px;padding:12px;background:var(--solid);border:2.5px solid var(--p);border-radius:22px;box-shadow:0 14px 34px -10px rgba(224,64,127,.6)}
+.bulk{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--bnh) + 14px + env(safe-area-inset-bottom,0px));z-index:40;width:min(560px,calc(100% - 24px));display:grid;gap:8px;padding:12px;background:var(--solid);border:2.5px solid var(--p);border-radius:22px;box-shadow:0 14px 34px -10px color-mix(in srgb,var(--pd,#e0407f) 60%,transparent)}
 .bk-h{display:flex;align-items:center;gap:8px}.bk-h b{flex:1;font:600 15px Fredoka,sans-serif;color:var(--pd)}
 .bk-a{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .bulk .btn{height:40px;padding:0 8px;font-size:12.5px}
@@ -76,7 +76,7 @@ body.hasbulk .adm{padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 /* ===== HP: menu bawah, jendela geser dari bawah, sentuhan lebih besar ===== */
 @media(max-width:700px){
   body.adminpg{padding-bottom:calc(var(--bnh) + 18px + env(safe-area-inset-bottom,0px))}
-  .bnav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:50;border-radius:24px;box-shadow:0 10px 30px -8px rgba(224,64,127,.55)}
+  .bnav{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:50;border-radius:24px;box-shadow:0 10px 30px -8px color-mix(in srgb,var(--pd,#e0407f) 55%,transparent)}
   .bnav button{flex-direction:column;gap:1px;height:50px;font-size:11.5px}
   .bnav button i{font-size:19px;line-height:1}
   .bnav em{top:1px;right:calc(50% - 26px)}

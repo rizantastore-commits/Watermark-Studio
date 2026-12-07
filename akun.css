@@ -137,7 +137,7 @@ button.ak-pf:active{transform:scale(.99)}
 @media(max-width:360px){.ak-pf em{max-width:40vw}.ak-top strong{font-size:16px}}
 
 /* v26: perpanjang akun & batalkan */
-.ak-rn{border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 2px 0 #e0407f}
+.ak-rn{border:0;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 2px 0 var(--pdk,#e0407f)}
 .ak-rn:active{transform:scale(.95)}
 .ak-rw{display:flex;gap:8px}
 .ak-rw .btn{width:auto;flex:1}

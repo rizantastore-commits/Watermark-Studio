@@ -83,7 +83,7 @@ window.WM_SETTINGS = (() => {
     el.textContent = r.level == 'ok' ? '✓ Teks mudah dibaca' : r.level == 'warn' ? '⚠️ Teks agak sulit dibaca, coba beda warna dengan latar' : '⛔ Teks terlalu sulit dibaca, warna ini belum diterapkan';
   }
   function paintTema() {
-    const st = T.state, c = T.colors(), ok = canCustom(), ep = st.p == 'custom' && !ok ? 'auto' : st.p;
+    const st = T.state, c = T.colors(), ok = canCustom(), ep = st.p == 'custom' && !ok ? 'lowpoly' : st.p;
     document.querySelectorAll('.tpb').forEach(b => b.setAttribute('aria-pressed', String(ep == b.dataset.p)));
     Q('#tCust').classList.toggle('lockd', !ok); Q('#tLk').hidden = ok; Q('#tUnl').hidden = ok;
     document.querySelectorAll('#tCust input').forEach(i => { i.disabled = !ok; });

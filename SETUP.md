@@ -289,3 +289,13 @@ Isi tab Promosi:
 - Dashboard punya 2 aksi cepat baru: **Promosi** dan **Salin link ajak**.
 
 Catatan: pengaturan poster, teks, dan catatan kirim tersimpan di **browser admin yang dipakai** (tidak ikut ke perangkat lain). Kalau link otomatis salah, isi manual di kolom *Link web*. Nomor WhatsApp di poster mengikuti `WA_NUMBER` / sheet Config, atau isi sendiri.
+
+---
+
+## Wording Tersimpan (teks jualan siap salin)
+
+Menu baru **Kasir → Lainnya → Wording Tersimpan**: simpan teks jualan yang sering dipakai (promo, sapaan, garansi, cara pakai, closing, dll), ketuk **Salin** lalu tempel di WhatsApp. Bisa diedit, diduplikat, dihapus, dicari, dan dikelompokkan per kategori (kategori bebas diketik sendiri).
+
+- Data **per member**: tiap wording = 1 catatan tipe `wd` di sheet milik member (`Rec_<username>`), jadi tidak tercampur antar akun. Ikut backup & pulihkan. Maksimal 100 wording per akun (ubah di `config.js` → `WORDING: {MAX: 100}`, opsional).
+
+**Tidak perlu deploy ulang Apps Script** (Code.gs tidak berubah). Upload (timpa) ke hosting: `index.html`, `toko.js`, dan 2 file BARU `wording.js` + `wording.css`.

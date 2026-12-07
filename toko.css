@@ -30,7 +30,7 @@
 .tk-grid b{display:block;font:600 14px Fredoka,sans-serif;color:var(--ink)}
 .tk-pg{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
 .tk-pg i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--p2),var(--p))}
-.tk-rec.soon .tk-pg i{background:#f2b84b}.tk-rec.ex .tk-pg i{background:#e0407f}.tk-rec.ref .tk-pg i{background:#bbb}
+.tk-rec.soon .tk-pg i{background:#f2b84b}.tk-rec.ex .tk-pg i{background:var(--pdk,#e0407f)}.tk-rec.ref .tk-pg i{background:#bbb}
 .tk-act{display:flex;flex-wrap:wrap;gap:6px}
 .tk-act .btn{height:36px;padding:0 12px;font-size:13px;flex:1 1 auto}
 .badge.ok{background:#d9f7e6;color:#116b3a}
@@ -70,7 +70,7 @@
 .tk-line small{grid-column:1/-1;margin-top:-2px}
 .tk-line .btn{height:30px;padding:0 10px;font-size:12px}
 .neg{color:#c0264f!important}.plus{color:#116b3a!important}
-.st.hl{border-color:var(--p);background:linear-gradient(135deg,rgba(255,79,154,.12),transparent)}
+.st.hl{border-color:var(--p);background:linear-gradient(135deg,color-mix(in srgb,var(--p,#ff4f9a) 12%,transparent),transparent)}
 .st.hl b{font-size:24px}
 .tk-trow{display:grid;grid-template-columns:1fr 1.5fr auto;gap:6px;align-items:center}
 .tk-trow .btn{height:40px;padding:0 12px}
@@ -101,7 +101,7 @@
 .pv-tag{position:absolute;top:-1px;left:50%;transform:translateX(-50%);padding:2px 14px;border-radius:0 0 14px 14px;background:var(--p);color:#fff;font:700 11px/20px Fredoka,sans-serif;letter-spacing:.04em;white-space:nowrap}
 .pv-demo section{display:grid;gap:12px}
 .pv-mo{flex:1;align-self:center;font:600 16px Fredoka,sans-serif;color:var(--pd)}
-.pv-cta{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 18px;border-radius:99px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:600 14px Fredoka,sans-serif;box-shadow:0 4px 0 #e0407f,0 12px 24px -10px rgba(224,64,127,.7)}
+.pv-cta{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 8px 18px;border-radius:99px;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;font:600 14px Fredoka,sans-serif;box-shadow:0 4px 0 var(--pdk,#e0407f),0 12px 24px -10px color-mix(in srgb,var(--pd,#e0407f) 70%,transparent)}
 .pv-cta button{height:38px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:var(--pd);font:700 14px Fredoka,sans-serif;cursor:pointer;flex:none}
 
 /* ===== v10: fitur baru kasir ===== */
@@ -152,7 +152,7 @@
 #vt{grid-template-columns:repeat(5,minmax(0,1fr));max-width:none;position:sticky;top:8px;z-index:30;gap:4px;padding:5px;background:var(--solid);box-shadow:0 10px 20px -12px rgba(90,42,71,.5)}
 #vt button{position:relative;display:grid;justify-items:center;align-content:center;gap:1px;height:auto;min-height:52px;padding:6px 2px;font-size:12.5px;line-height:1.15}
 #vt .ic{font-size:20px;line-height:1}
-.tk-dot{position:absolute;top:6px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:#e0407f;border:2px solid var(--solid)}
+.tk-dot{position:absolute;top:6px;left:calc(50% + 8px);width:10px;height:10px;border-radius:50%;background:var(--pdk,#e0407f);border:2px solid var(--solid)}
 #vt button.on .tk-dot{background:#fff;border-color:var(--p)}
 #v-klaim,#v-more,#v-pesan{display:grid;gap:12px}
 .tk-bk{justify-self:start;height:38px;padding:0 14px;font-size:13px}

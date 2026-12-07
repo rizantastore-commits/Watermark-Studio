@@ -6,7 +6,7 @@ window.WM_THEME = (() => {
 
   /* raw = pakai warna asli di style.css (tanpa hitung ulang). mode: null = ikut HP, 'light', 'dark' */
   const PRESETS = [
-    {id: 'auto', n: 'Otomatis', raw: true, mode: null, ink: '#5c2740', bg: '#fff0f6', ac: '#ff4f9a'},
+    {id: 'lowpoly', n: 'Lowpoly Putih', raw: true, mode: 'light', skin: 'lowpoly', ink: '#16283b', bg: '#ffffff', ac: '#0e8fb0'},
     {id: 'pink', n: 'Pink Manis', raw: true, mode: 'light', ink: '#5c2740', bg: '#fff0f6', ac: '#ff4f9a'},
     {id: 'night', n: 'Pink Malam', raw: true, mode: 'dark', ink: '#ffe4ee', bg: '#2a1019', ac: '#ff4f9a'},
     {id: 'mint', n: 'Mint Segar', ink: '#1f4a3d', bg: '#eefaf5', ac: '#0e9f6e'},
@@ -72,11 +72,11 @@ window.WM_THEME = (() => {
   }
 
   /* ---------- simpan & muat ---------- */
-  const DEF = () => ({p: 'auto', c: null, f: 'def'});
+  const DEF = () => ({p: 'lowpoly', c: null, f: 'space'});
   function load() {
     try {
       const s = JSON.parse(localStorage.getItem(KEY));
-      if (s && typeof s == 'object') return {p: s.p || 'auto', c: s.c || null, f: s.f || 'def'};
+      if (s && typeof s == 'object') return {p: !s.p || s.p == 'auto' ? 'lowpoly' : s.p, c: s.c || null, f: s.f || 'space'};
     } catch (e) {}
     try { const o = localStorage.getItem(OLD); if (o == 'light' || o == 'dark') return {p: o == 'dark' ? 'night' : 'pink', c: null, f: 'def'}; } catch (e) {}
     return DEF();
@@ -93,7 +93,7 @@ window.WM_THEME = (() => {
   /* warna yang sedang dipakai (untuk mengisi kolom warna sendiri) */
   function colors(st) {
     st = st || ST; if (st.p == 'custom' && st.c && !LOCK) return {ink: st.c.ink, bg: st.c.bg, ac: st.c.ac};
-    const p = preset(st.p == 'custom' ? 'auto' : st.p); return {ink: p.ink, bg: p.bg, ac: p.ac};
+    const p = preset(st.p == 'custom' ? 'lowpoly' : st.p); return {ink: p.ink, bg: p.bg, ac: p.ac};
   }
   function check(c) { // kontras teks vs latar
     const r = contrast(c.ink, c.bg);
@@ -103,18 +103,21 @@ window.WM_THEME = (() => {
   function apply(st) {
     ST = st || ST; const sty = DOC.style;
     setVars.forEach(v => sty.removeProperty(v)); setVars = [];
-    let mode = null, accent = '';
+    let mode = null, accent = '', pal = '';
     if (ST.p == 'custom' && !LOCK && ST.c && norm(ST.c.ink) && norm(ST.c.bg) && norm(ST.c.ac)) {
       const d = derive(ST.c.ink, ST.c.bg, ST.c.ac); mode = d.dark ? 'dark' : 'light'; accent = ST.c.ac;
       for (const k in d.vars) { sty.setProperty(k, d.vars[k]); setVars.push(k); }
     } else {
-      const p = preset(ST.p == 'custom' ? 'auto' : ST.p);
+      const p = preset(ST.p == 'custom' ? 'lowpoly' : ST.p);
+      if (p.skin) { pal = p.skin; accent = p.ac; }
       if (!p.raw) {
         const d = derive(p.ink, p.bg, p.ac); mode = d.dark ? 'dark' : 'light'; accent = p.ac;
         for (const k in d.vars) { sty.setProperty(k, d.vars[k]); setVars.push(k); }
       } else mode = p.mode;
     }
     if (mode) DOC.dataset.theme = mode; else delete DOC.dataset.theme;
+    DOC.dataset.skin = 'lowpoly'; // bentuk & latar lowpoly berlaku di semua tema (lowpoly.css)
+    if (pal) DOC.dataset.pal = pal; else delete DOC.dataset.pal; // pal = palet warna Lowpoly Putih
     const f = font(ST.f);
     if (f.css) { loadFont(f); sty.setProperty('--ff', f.css); DOC.dataset.font = f.id; if (!setVars.includes('--ff')) setVars.push('--ff'); }
     else delete DOC.dataset.font;
@@ -133,12 +136,12 @@ window.WM_THEME = (() => {
   function adopt(s) {
     if (!s || typeof s != 'object') return;
     const okC = s.c && norm(s.c.ink) && norm(s.c.bg) && norm(s.c.ac);
-    const p = s.p == 'custom' ? (okC ? 'custom' : 'auto') : (PRESETS.some(x => x.id == s.p) ? s.p : 'auto');
+    const p = s.p == 'custom' ? (okC ? 'custom' : 'lowpoly') : (PRESETS.some(x => x.id == s.p) ? s.p : 'lowpoly');
     const n = {p, c: p == 'custom' ? {ink: norm(s.c.ink), bg: norm(s.c.bg), ac: norm(s.c.ac)} : null, f: FONTS.some(x => x.id == s.f) ? s.f : 'def'};
     ST = n; keep(n); apply(n);
   }
   function lockCustom(v) { v = !!v; if (v === LOCK) return; LOCK = v; apply(); if (api.onLock) api.onLock(v); }
-  const isDefault = () => ST.p == 'auto' && ST.f == 'def';
+  const isDefault = () => ST.p == 'lowpoly' && ST.f == 'space';
   function clearLocal() { // dipakai saat keluar akun, supaya tema tidak terbawa ke akun lain di perangkat yang sama
     try { localStorage.removeItem(KEY); localStorage.removeItem(OLD); } catch (e) {}
     ST = DEF(); apply(ST);

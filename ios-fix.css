@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .btn.pri:hover{box-shadow:var(--chunkp)}
   .tk-tile:hover{transform:none;box-shadow:var(--chunk)}
   .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-  .btn.pri:active{box-shadow:0 1px 0 #e0407f}
+  .btn.pri:active{box-shadow:0 1px 0 var(--pdk,#e0407f)}
   .tk-tile:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 }
 button,.btn,a,input,select,textarea{touch-action:manipulation}

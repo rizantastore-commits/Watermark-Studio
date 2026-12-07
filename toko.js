@@ -5,7 +5,7 @@
   const Q = s => document.querySelector(s), A = window.WM_API, C = window.WM_CONFIG, S = C.STORE || {}, E = Auth.esc, DAY = 864e5;
   const RMS = S.REMIND_DAYS || [1, 3, 7], DURS = S.DURATIONS || [7, 14, 30, 60, 90, 180, 365], XCAT = ['Iklan', 'Operasional', 'Fee / Admin', 'Lainnya'];
   const DL = {30: '1 bulan', 60: '2 bulan', 90: '3 bulan', 180: '6 bulan', 365: '1 tahun'};
-  let LG = null, ALL = [], R = [], P = [], X = [], QCFG = null, CL = [], WT = null, AK = [], EACC = ''; // AK = akun simpanan (t:'a'); EACC = akun simpanan yang dipilih di form penjualan | semua catatan | penjualan | produk | pengeluaran | konfigurasi QRIS | klaim | template pesan
+  let LG = null, ALL = [], R = [], P = [], X = [], QCFG = null, CL = [], WT = null, AK = [], WD = [], EACC = ''; // AK = akun simpanan (t:'a'); EACC = akun simpanan yang dipilih di form penjualan | semua catatan | penjualan | produk | pengeluaran | konfigurasi QRIS | klaim | template pesan
   let CF = 'all', CQS = '', CE = null, NT = null, WPDIRTY = false, WPLAST = null; const OPEN = new Set(); // klaim: filter, cari, edit | nota aktif | form pesan | kartu yang dibuka
   let FLT = 'all', QS = '', EDIT = null, EPID = '', EDAYS = 30, ERM = [], RN = null, RDAYS = 30, RRM = [], PE = null, XE = null;
   let RFREC = null, RFRES = null, RFMAN = false, lockedNow = null, VIEW = 'kasir', SRT = 'due';
@@ -40,7 +40,7 @@
   const low = p => (+p.stock || 0) <= (p.min == null ? 3 : +p.min);
 
   /* ---------- simpan / muat ---------- */
-  const split = () => { R = ALL.filter(x => !x.t); P = ALL.filter(x => x.t == 'p'); X = ALL.filter(x => x.t == 'x'); QCFG = ALL.find(x => x.t == 'q') || null; CL = ALL.filter(x => x.t == 'c'); WT = ALL.find(x => x.t == 'w') || null; LG = ALL.find(x => x.t == 'l') || null; AK = ALL.filter(x => x.t == 'a'); };
+  const split = () => { R = ALL.filter(x => !x.t); P = ALL.filter(x => x.t == 'p'); X = ALL.filter(x => x.t == 'x'); QCFG = ALL.find(x => x.t == 'q') || null; CL = ALL.filter(x => x.t == 'c'); WT = ALL.find(x => x.t == 'w') || null; LG = ALL.find(x => x.t == 'l') || null; AK = ALL.filter(x => x.t == 'a'); WD = ALL.filter(x => x.t == 'wd'); };
   const cache = () => { try { localStorage.setItem(ckey(), JSON.stringify(ALL)); } catch (e) {} };
   const upsert = rec => { const i = ALL.findIndex(x => x.id == rec.id); i < 0 ? ALL.push(rec) : ALL[i] = rec; };
   function showErr(m) { const e = Q('#tkErr'); e.textContent = m || ''; e.hidden = !m; }
@@ -432,6 +432,7 @@
   const N0 = x => Math.max(0, +x || 0), T1 = (x, n) => String(x ?? '').slice(0, n), D1 = x => /^\d{4}-\d{2}-\d{2}$/.test(String(x)) ? String(x) : '', A1 = a => Array.isArray(a) ? a : [];
   function clean(x) { // file backup tidak dipercaya: semua nilai dipaksa ke tipe yang aman
     if (!x || typeof x != 'object') return null; const id = T1(x.id, 40).replace(/[^\w-]/g, ''); if (!id) return null;
+    if (x.t == 'wd') return x.title && x.body ? {t: 'wd', id, title: T1(x.title, 60), cat: T1(x.cat, 24), body: T1(x.body, 2000), created: N0(x.created) || Date.now(), updated: N0(x.updated) || Date.now()} : null;
     if (x.t == 'p') return x.name ? {t: 'p', id, name: T1(x.name, 60), cat: T1(x.cat, 30), cost: N0(x.cost), stock: Math.floor(N0(x.stock)), min: Math.floor(N0(x.min)), note: T1(x.note, 200), created: N0(x.created) || Date.now(),
       tiers: A1(x.tiers).slice(0, 8).map(t => ({d: Math.floor(N0(t && t.d)), price: N0(t && t.price)})).filter(t => t.d > 0)} : null;
     if (x.t == 'a') return x.app ? {t: 'a', id, pid: x.pid ? T1(x.pid, 40) : undefined, app: T1(x.app, 60), email: T1(x.email, 80), pass: T1(x.pass, 80), holder: T1(x.holder, 40), hw: T1(x.hw, 20), st: D1(x.st), days: Math.floor(N0(x.days)) || undefined, exp: D1(x.exp), rm: x.rm == null ? undefined : Math.min(60, Math.floor(N0(x.rm))), rmDone: D1(x.rmDone) || null, cost: N0(x.cost),
@@ -1054,15 +1055,15 @@
 
   /* ---------- umum ---------- */
   function render() {
-    stats(); remind(); lowstk(); renderRekap(); renderProd(); renderLap(); renderAlat(); renderQR(); renderKlaim(); renderPesan(); if (window.Kasir) Kasir.render(); if (window.Akun) Akun.render();
+    stats(); remind(); lowstk(); renderRekap(); renderProd(); renderLap(); renderAlat(); renderQR(); renderKlaim(); renderPesan(); if (window.Kasir) Kasir.render(); if (window.Akun) Akun.render(); if (window.Wording) Wording.render();
     const hq = Q('#hubQr'); if (hq) hq.textContent = QCFG && QCFG.raw ? '✅ Aktif · ' + (QCFG.merch || 'tersimpan') : 'Belum diatur · upload QRIS tokomu';
   }
-  const VIEWS = ['kasir', 'rekap', 'prod', 'lap', 'klaim', 'more', 'refund', 'qris', 'pesan', 'alat'], SUBV = ['refund', 'qris', 'pesan', 'alat']; // sub-halaman ikut menyalakan tab "Lainnya"
+  const VIEWS = ['kasir', 'rekap', 'prod', 'lap', 'klaim', 'more', 'refund', 'qris', 'pesan', 'alat', 'wording'], SUBV = ['refund', 'qris', 'pesan', 'alat', 'wording']; // sub-halaman ikut menyalakan tab "Lainnya"
   function setView(k) {
     VIEW = k; VIEWS.forEach(x => Q('#v-' + x).hidden = x != k);
     const tab = SUBV.includes(k) ? 'more' : k;
     document.querySelectorAll('#vt button').forEach(b => b.classList.toggle('on', b.dataset.v == tab));
-    if (k == 'refund') calc(); if (k == 'pesan') renderPesan(); stats(); remind(); lowstk(); if (window.Akun) Akun.render();
+    if (k == 'refund') calc(); if (k == 'pesan') renderPesan(); if (k == 'wording' && window.Wording) Wording.render(); stats(); remind(); lowstk(); if (window.Akun) Akun.render();
   }
   function dlCsv(rows, name) {
     const q = x => '"' + String(x ?? '').replace(/"/g, '""') + '"';
@@ -1213,11 +1214,11 @@
   document.addEventListener('focusin', e => { if (/^wp(Remind|Nota|Claim)$/.test(e.target.id)) WPLAST = e.target; });
   paintTheme();
   window.WM_ON_AUTH = () => { lockedNow = null; lockCheck(); };
-  window.WM_ON_LOGOUT = () => { ALL = []; split(); OPEN.clear(); WPDIRTY = false; CQS = ''; CF = 'all'; NT = null; CE = null; ['#cm', '#nt'].forEach(x => Q(x).hidden = true); setView('kasir'); lockedNow = null; Q('#panel').hidden = true; Q('#lk').hidden = true; document.title = 'Kasir & Rekap Toko · ReyVion'; };
+  window.WM_ON_LOGOUT = () => { if (window.Wording) Wording.reset(); ALL = []; split(); OPEN.clear(); WPDIRTY = false; CQS = ''; CF = 'all'; NT = null; CE = null; ['#cm', '#nt'].forEach(x => Q(x).hidden = true); setView('kasir'); lockedNow = null; Q('#panel').hidden = true; Q('#lk').hidden = true; document.title = 'Kasir & Rekap Toko · ReyVion'; };
   setInterval(lockCheck, 10000);
   setInterval(() => { if (!Q('#panel').hidden && !modalOpen()) render(); }, 60000);   // ganti hari -> sisa durasi ikut berubah
   document.addEventListener('visibilitychange', () => { if (!document.hidden && Auth.user() && !Q('#panel').hidden && !modalOpen()) load(); });
   /* jembatan untuk kasir.js (modul kasir) */
   window.TK = {get R() { return R; }, get P() { return P; }, get WT() { return WT; }, get LG() { return LG; }, get QCFG() { return QCFG; },
-    get AK() { return AK; }, get X() { return X; }, persist, remove, rp, fd, today, addD, uid, fill, waNum, shopName, buildDynamicQRIS, drawRoundRect, saveBlob, setView, tplOf, toast, RMS};
+    get AK() { return AK; }, get WD() { return WD; }, get X() { return X; }, persist, remove, rp, fd, today, addD, uid, fill, waNum, shopName, buildDynamicQRIS, drawRoundRect, saveBlob, setView, tplOf, toast, RMS};
 })();
