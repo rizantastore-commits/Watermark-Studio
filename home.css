@@ -1,0 +1,155 @@
+/* ReyVion.id beranda: gaya lowpoly (hanya index.html, semua selektor di bawah body.home) */
+.home{--ink-night:#120E2E;--facet-a:#6C4DFF;--facet-b:#00C2B2;--facet-c:#FF7A59;--facet-d:#FFB547}
+
+/* facet latar halaman: bergeser pelan saat scroll */
+.bg-facets{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-facets svg{position:absolute;inset:-6% 0;width:100%;height:112%;transform:translateY(calc(var(--sy,0)*-.05px));opacity:.9}
+[data-theme=dark] .bg-facets svg{opacity:.45}
+
+/* ===== hero ===== */
+.home .hero{text-align:left;padding:150px 20px 120px;min-height:min(780px,100svh);display:flex;align-items:center;background:var(--ink-night);color:#fff}
+.home .hero::after{display:none}
+.hero-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2;display:block}
+.hero-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(14,10,40,.62),rgba(14,10,40,.18) 55%,transparent),linear-gradient(180deg,rgba(14,10,40,.35),transparent 30%)}
+.hero-inner{position:relative;width:100%;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:20px}
+.home .hero-text{max-width:600px;margin:0}
+.home .notice{margin:0 0 18px;border:1px solid rgba(255,255,255,.3)}
+.home .pill{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:0;padding:8px 26px;font-weight:600;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.home h1{color:#fff;font-size:clamp(2.5rem,6.4vw,4.9rem);line-height:.98;text-wrap:balance;text-shadow:0 6px 30px rgba(10,6,40,.45)}
+.home .lead{color:rgba(255,255,255,.82);margin:22px 0 32px;max-width:48ch}
+.home .hero-search{margin:0;max-width:540px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.75);box-shadow:0 24px 60px -28px rgba(0,0,0,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.home .hero-search:focus-within{border-color:#fff;box-shadow:0 24px 60px -24px rgba(0,0,0,.7),0 0 0 3px rgba(255,181,71,.55)}
+.home .hero-search input{color:#fff}
+.home .hero-search input::placeholder{color:rgba(255,255,255,.62)}
+.home .hero-search .btn-primary{background:linear-gradient(135deg,#FF7A59,#FFB547);color:#2A1200;box-shadow:0 10px 24px -10px #FF7A59}
+.home .count{color:rgba(255,255,255,.75)}.home .count b{color:#7FF0E6}
+.hero-edge{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(46px,7vw,96px);z-index:2;display:block}
+.hero-edge .e1{fill:color-mix(in srgb,var(--violet) 22%,var(--bg))}
+.hero-edge .e2{fill:var(--bg)}
+
+/* permata */
+.hero-art{position:relative;aspect-ratio:1;width:min(100%,430px);justify-self:center;transform:translate(calc(var(--px,0)*18px),calc(var(--py,0)*12px))}
+.gem-glow{position:absolute;inset:14% 10%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,122,89,.55),rgba(108,77,255,.3) 55%,transparent 75%);filter:blur(28px);animation:glow 5s ease-in-out infinite}
+.gem-float{position:absolute;inset:6%;animation:gemIn 1.1s .9s cubic-bezier(.2,.9,.25,1.15) backwards,gemFloat 6.5s 2s ease-in-out infinite;perspective:900px}
+.gem{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 40px rgba(8,4,40,.5));animation:gemSway 9s ease-in-out infinite}
+.gem .gl{animation:glint 5.5s ease-in-out infinite}
+.gem .gl.g2{animation-delay:-1.8s}.gem .gl.g3{animation-delay:-3.6s}
+.gem-shadow{position:absolute;left:24%;right:24%;bottom:2%;height:6%;border-radius:50%;background:rgba(8,4,40,.55);filter:blur(10px);animation:shadow 6.5s 2s ease-in-out infinite}
+.shard{position:absolute;width:var(--s);height:var(--s);background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.92;animation:shard var(--d) var(--dl) ease-in-out infinite alternate}
+.shard.hx{clip-path:polygon(25% 0,100% 20%,70% 100%,0 70%)}
+
+@keyframes gemIn{from{opacity:0;transform:translateY(60px) scale(.55) rotate(-24deg)}}
+@keyframes gemFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+@keyframes gemSway{0%,100%{transform:rotateY(-16deg)}50%{transform:rotateY(16deg)}}
+@keyframes glint{0%,62%,100%{opacity:0}72%{opacity:.85}84%{opacity:0}}
+@keyframes glow{0%,100%{opacity:.75;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes shadow{0%,100%{transform:scaleX(1);opacity:.55}50%{transform:scaleX(.78);opacity:.32}}
+@keyframes shard{from{transform:translate(0,0) rotate(0)}to{transform:translate(14px,-22px) rotate(70deg)}}
+
+/* ===== navbar ===== */
+.home .brand svg{transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+@media(hover:hover){.home .brand:hover svg{transform:rotate(72deg) scale(1.08)}}
+.home .nav-links a{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+
+/* ===== judul bagian ===== */
+.home .section-head h2{position:relative;display:inline-block}
+.home .section-head h2::after{content:"";display:block;height:6px;margin-top:10px;width:84px;background:linear-gradient(90deg,var(--facet-a) 33%,var(--facet-b) 33% 66%,var(--facet-c) 66%);clip-path:polygon(0 0,100% 0,calc(100% - 6px) 100%,6px 100%)}
+
+/* chip kategori */
+.home .chips{gap:4px}
+.home .chip{border-radius:0;padding:10px 26px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,color .2s,transform .2s}
+.home .chip[aria-selected=true]{transform:translateY(-2px)}
+
+/* ===== kartu kristal ===== */
+.home .card{--cut:26px;border-radius:0;border:0;
+  background:radial-gradient(240px circle at var(--mx,-300px) var(--my,-300px),color-mix(in srgb,var(--c) 26%,transparent),transparent 70%),color-mix(in srgb,var(--c) 8%,var(--surface));
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 16%,var(--line));
+  transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:clip-path .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*80ms),transform .18s ease-out,box-shadow .25s}
+.home .card::before{content:"";position:absolute;left:-18px;bottom:-18px;width:180px;height:180px;background:var(--c);opacity:.08;clip-path:polygon(0 0,0 100%,100% 100%);pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.home .card::after{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .home .card:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,var(--line))}
+  .home .card:hover::before{transform:translate(10px,-10px) scale(1.12)}
+  .home .card:hover::after{transform:translate(-10px,10px) scale(1.12)}
+  .home .card:hover .tile{transform:rotate(8deg) scale(1.08)}
+}
+.home .card:has(:focus-visible){box-shadow:inset 0 0 0 3px var(--violet)}
+.home .stretch:focus-visible{outline:none}
+.home .card.big{background:radial-gradient(300px circle at var(--mx,-300px) var(--my,-300px),rgba(255,255,255,.3),transparent 70%),linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 55%,#FF5C8A));box-shadow:none;--cut:40px}
+.home .card.big::before{background:#fff;opacity:.1;width:300px;height:300px;animation:drift 11s ease-in-out infinite alternate}
+.home .card.big::after{clip-path:polygon(0 0,100% 0,100% 100%);animation:drift 14s -4s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{translate:0 0}to{translate:16px -14px}}
+
+/* animasi muncul: kartu "membuka" dari sudut kiri atas */
+.home [data-pop]:not(.in){clip-path:polygon(0 0,0 0,0 0,0 0,0 0,0 0)}
+
+/* ikon permata */
+.home .tile{border-radius:0;clip-path:polygon(50% 0,94% 25%,94% 75%,50% 100%,6% 75%,6% 25%);width:60px;height:60px;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.home .tile::before{clip-path:polygon(50% 0,94% 25%,50% 50%,6% 25%);background:rgba(255,255,255,.34);animation:tileGlint 5.2s calc(var(--i,0)*-1.3s) ease-in-out infinite}
+.home .tile::after{clip-path:polygon(50% 50%,94% 25%,94% 75%,50% 100%);background:rgba(10,6,40,.18)}
+.home .tile svg{width:25px;height:25px;margin-top:2px}
+@keyframes tileGlint{0%,100%{opacity:.55}50%{opacity:1}}
+.home .card.big .tile{width:84px;height:84px;background:rgba(255,255,255,.22)}
+
+.home .tag{border-radius:0;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%);padding:3px 14px}
+.home .go{border-radius:0;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);padding:9px 24px;transition:padding .25s}
+@media(hover:hover){.home .card:hover .go{padding-right:30px}}
+
+/* tutorial */
+.home .rail{padding-bottom:26px}
+.home .rail img{border-radius:0;clip-path:polygon(0 0,100% 0,100% 82%,70% 100%,0 100%)}
+
+/* catatan pembaruan */
+.home .log-item{--cut:22px;position:relative;border:0;border-radius:0;padding:22px 26px 22px 30px;background:var(--soft);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  transition:clip-path .8s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*80ms)}
+.home .log-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:linear-gradient(var(--facet-b),var(--facet-a))}
+.home .log-item.latest{background:color-mix(in srgb,var(--violet) 10%,var(--surface))}
+.home .log-item.latest::before{background:linear-gradient(var(--facet-d),var(--facet-c))}
+
+/* ===== traktir kopi ===== */
+.home .donate{--cut:56px;border-radius:0;padding:60px 56px;background:linear-gradient(120deg,#FF7A59,#FF5C8A 58%,#8E5CFF);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+  transition:clip-path 1s cubic-bezier(.2,.8,.2,1)}
+.home .donate[data-reveal]:not(.in){clip-path:polygon(0 0,0 0,0 0,0 0,0 0,0 0)}
+.donate-mesh polygon{transform-box:fill-box;transform-origin:center;animation:facet 8s ease-in-out infinite alternate}
+.donate-mesh polygon:nth-child(2n){animation-duration:11s;animation-delay:-3s}
+.donate-mesh polygon:nth-child(3n){animation-duration:13s;animation-delay:-6s}
+@keyframes facet{from{transform:translate(0,0) scale(1)}to{transform:translate(-14px,10px) scale(1.12)}}
+.donate-cup{animation:cup 5s ease-in-out infinite}
+@keyframes cup{0%,100%{transform:translateY(-50%) rotate(-8deg)}50%{transform:translateY(calc(-50% - 10px)) rotate(-4deg)}}
+.donate-cup .steam path{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;animation:steam 3.2s ease-in-out infinite}
+.donate-cup .steam path:nth-child(2){animation-delay:-1s}.donate-cup .steam path:nth-child(3){animation-delay:-2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleY(.7)}40%{opacity:.8}100%{opacity:0;transform:translateY(-12px) scaleY(1.1)}}
+.home .btn-white{border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:14px 36px}
+.home .dn-mini{border-radius:0;clip-path:polygon(9px 0,100% 0,calc(100% - 9px) 100%,0 100%);border:0;padding:9px 22px}
+
+/* ===== dialog detail ===== */
+.home dialog{border-radius:0;clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+.home .banner::before{clip-path:polygon(0 0,62% 0,0 74%);background:rgba(255,255,255,.16)}
+.home .banner::after{content:"";position:absolute;inset:0;background:rgba(10,6,40,.16);clip-path:polygon(100% 28%,100% 100%,34% 100%)}
+.home .banner .tile{position:relative;z-index:1;width:92px;height:92px;animation:tileIn .8s cubic-bezier(.2,.9,.25,1.2) backwards}
+@keyframes tileIn{from{opacity:0;transform:perspective(500px) rotateY(100deg) scale(.6)}}
+.home .steps li::before{border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);width:30px;height:30px}
+@media(max-width:600px){.home dialog.sheet-on{clip-path:polygon(28px 0,100% 0,100% 100%,0 100%,0 28px)}}
+
+/* ===== ukuran layar ===== */
+@media(max-width:900px){
+  .home .hero{padding:118px 20px 96px;min-height:0}
+  .hero-inner{grid-template-columns:1fr;gap:0}
+  .hero-art{order:-1;width:min(52vw,230px);margin:0 0 -4px;justify-self:start}
+  .home .donate{--cut:36px;padding:44px 28px}
+}
+@media(max-width:600px){
+  .home .card{--cut:18px}
+  .home .tile,.home .card:not(.big)>.tile{width:64px;height:64px}
+  .home .donate{padding:40px 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home [data-pop]:not(.in){clip-path:none}
+  .home .donate[data-reveal]:not(.in){clip-path:none}
+}
+
+.home .chip{font-family:Figtree,system-ui,sans-serif}

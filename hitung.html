@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Hitung Untung — ReyVion.id</title>
+<meta name="description" content="Hitung untung, margin, dan harga jual yang aman. Simpan produk, lalu bandingkan.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("rv_theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1.10.1">
+<link rel="stylesheet" href="invoice.css?v=1.10.1">
+<link rel="stylesheet" href="qris.css?v=1.10.1">
+</head>
+<body class="inv-page">
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="ReyVion.id">
+    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><polygon points="20,2 38,14 20,22" fill="#6C4DFF"/><polygon points="20,2 2,14 20,22" fill="#9A85FF"/><polygon points="2,14 20,22 14,38" fill="#00C2B2"/><polygon points="38,14 20,22 26,38" fill="#FF7A59"/><polygon points="14,38 20,22 26,38" fill="#FFB547"/></svg>
+    <span>ReyVion<i>.id</i></span>
+  </a>
+  <nav class="nav-links" aria-label="Menu utama"><a href="index.html#tools">Semua tools</a><a href="invoice.html">Invoice</a></nav>
+  <div class="nav-end">
+    <button class="icon-btn" id="themeBtn" aria-label="Ganti tema gelap atau terang">
+      <svg class="ic i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+      <svg class="ic i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>
+    </button>
+    <div id="authBox"></div>
+  </div>
+</header>
+
+<main class="inv-wrap" id="app" aria-live="polite"></main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="config.js?v=1.10.1"></script>
+<script src="sync.js?v=1.10.1"></script>
+<script src="hitung.js?v=1.10.1"></script>
+</body>
+</html>

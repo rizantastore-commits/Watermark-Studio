@@ -1,0 +1,60 @@
+/* Halaman Bikin QRIS */
+.qd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.qd .fs .fld input,.qd .fs .fld select,.qd .fs .fld textarea{width:100%;font:500 1rem Figtree,sans-serif;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;outline:0}
+.qd .fs .fld input:focus,.qd .fs .fld select:focus,.qd .fs .fld textarea:focus{border-color:var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 18%,transparent)}
+.qd .fld textarea{min-height:84px;resize:vertical}
+.qsrc{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.qsrc .imgprev{width:104px;height:104px}
+.qsrc .qinfo{flex:1;min-width:160px;display:grid;gap:4px}
+.qsrc .qinfo b{font-size:1rem}
+.qact{display:flex;gap:8px;flex-wrap:wrap}
+.qact .btn{padding:9px 16px}
+.amt-in{position:relative}
+.amt-in span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--mute);pointer-events:none}
+.qd .fs .amt-in input{padding-left:46px;font:800 1.5rem 'Bricolage Grotesque',sans-serif}
+.qchips{display:flex;gap:8px;flex-wrap:wrap}
+.qchips button{border:0;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:7px 14px;font:600 .88rem Figtree,sans-serif;color:var(--ink);cursor:pointer}
+.qchips button:hover{border-color:var(--violet);color:var(--violet)}
+.qprev{position:sticky;top:96px;display:grid;gap:14px}
+.qcard{background:#fff;color:#1B1838;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 24px 48px -30px var(--shadow);text-align:center}
+.qcard .qh{background:#6C4DFF;color:#fff;padding:16px 20px}
+.qcard .qh small{display:block;opacity:.85;font-weight:600;letter-spacing:.08em;font-size:.72rem}
+.qcard .qh b{font:800 1.1rem 'Bricolage Grotesque',sans-serif}
+.qcard .qb{padding:22px 22px 24px;display:grid;gap:8px;justify-items:center}
+.qcard .qimg{width:min(300px,100%);aspect-ratio:1;display:grid;place-items:center}
+.qcard .qimg svg{width:100%;height:100%;display:block}
+.qcard .qamt{font:800 2rem 'Bricolage Grotesque',sans-serif;color:#6C4DFF;line-height:1.1}
+.qcard .qlbl{font-weight:600}
+.qcard .qmut{color:#6F6B8C;font-size:.85rem}
+.qempty{padding:46px 24px;color:#6F6B8C}
+.qempty b{display:block;color:#1B1838;font-size:1.1rem;margin-bottom:4px}
+.qout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qout .btn{padding:11px 14px;justify-content:center}
+.qout .wide{grid-column:1/-1}
+.qcust{max-width:430px;margin:0 auto}
+.qcust .qprev{position:static}
+@media(max-width:860px){.qd{grid-template-columns:1fr}.qprev{position:static}}
+
+/* Hitung Untung & daftar tersimpan */
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.res .rc{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.res .rc small{display:block;color:var(--mute);font-weight:600;font-size:.78rem}
+.res .rc b{font:800 1.3rem 'Bricolage Grotesque',sans-serif}
+.res .rc.big{grid-column:1/-1;background:color-mix(in srgb,var(--violet) 10%,var(--surface))}
+.res .rc.big b{font-size:2rem;color:var(--violet)}
+.res .good b{color:#17894A}.res .bad b{color:#C0283F}
+[data-theme=dark] .res .good b{color:#5FE08F}[data-theme=dark] .res .bad b{color:#FF8FA3}
+.verdict{border-radius:16px;padding:12px 14px;font-weight:600;font-size:.92rem}
+.verdict.good{background:color-mix(in srgb,#22B35E 14%,var(--surface))}.verdict.warn{background:color-mix(in srgb,var(--amber) 22%,var(--surface))}.verdict.bad{background:color-mix(in srgb,#D6304A 13%,var(--surface))}
+.saved{display:grid;gap:8px}
+.saved .sv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:11px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.saved .sv:hover{border-color:var(--violet)}
+.saved .sv b{font-size:.98rem}.saved .sv small{color:var(--mute)}
+.saved .sv .p{font:800 1rem 'Bricolage Grotesque',sans-serif;text-align:right}
+.saved .row{display:flex;gap:6px;align-items:stretch}
+.saved .row .x{border:0;background:var(--surface);border:1px solid var(--line);border-radius:14px;width:40px;color:var(--mute);cursor:pointer}
+.saved .row .x:hover{color:#D6304A}
+.qchips .chip2{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);overflow:hidden}
+.qchips .chip2 button{border:0;border-radius:0;background:none;padding:7px 12px}
+.qchips .chip2 .x{color:var(--mute);padding:7px 10px 7px 4px}
+@media(max-width:520px){.res{grid-template-columns:1fr}}
