@@ -30,6 +30,14 @@ function rows_(name){
   const v = sh.getDataRange().getValues(); const h = v.shift();
   return v.filter(r => r[0] !== "").map(r => Object.fromEntries(h.map((k,i) => [k, r[i]])));
 }
+// ---------- pembaca baris cepat: cari baris lewat satu kolom, baca hanya baris itu (tidak memuat seluruh sheet beserta gambar base64 milik semua akun) ----------
+function findRows_(sh, col, val){   // col: 0 = kolom pertama. Mengembalikan nomor baris yang isi selnya sama persis.
+  const n = sh.getLastRow(); if(n < 2) return [];
+  return sh.getRange(2, col + 1, n - 1, 1).createTextFinder(String(val)).matchEntireCell(true).matchCase(true).findAll().map(r => r.getRow()).sort((a, b) => a - b);
+}
+function readRows_(sh, rows, ncols){ const o = []; runs_(rows).forEach(r => sh.getRange(r[0], 1, r[1], ncols).getValues().forEach((v, k) => o.push({row: r[0] + k, v: v}))); return o; }
+function firstRow_(sh, col, val, ncols){ const r = findRows_(sh, col, val); return r.length ? readRows_(sh, [r[0]], ncols)[0] : null; }
+
 function doGet(e){
   if(e && e.parameter && e.parameter.cat) return out_(catPublic_(String(e.parameter.cat)));   // katalog publik (tanpa login)
   if(e && e.parameter && e.parameter.tm) return out_(tmPublic_(String(e.parameter.tm)));      // halaman testimoni publik (tanpa login)
@@ -141,16 +149,20 @@ function tab_(name, cols){
 }
 function newSession_(email){
   const sh = tab_("sessions", SESS_COLS), token = Utilities.getUuid() + Utilities.getUuid();
-  if(sh.getLastRow() > 300){   // bersihkan sesi kedaluwarsa
-    const v = sh.getDataRange().getValues();
-    for(let i = v.length - 1; i >= 1; i--) if(Number(v[i][2]) < Date.now()) sh.deleteRow(i + 1);
+  if(sh.getLastRow() > 300){   // bersihkan sesi kedaluwarsa (dihapus per blok, bukan satu-satu)
+    const v = sh.getRange(2, 1, sh.getLastRow() - 1, 3).getValues(), dead = [];
+    v.forEach((r, i) => { if(Number(r[2]) < Date.now()) dead.push(i + 2); });
+    runs_(dead).reverse().forEach(r => sh.deleteRows(r[0], r[1]));
   }
   sh.appendRow([sha_(token), email, Date.now() + SESS_DAYS * 864e5]);
   return token;
 }
+const AUTH_TTL = 300;   // detik: hasil cek sesi disimpan di cache (kunci = hash token, jadi hanya pemegang token yang kena)
 function auth_(d){
-  const email = email_(d.email), h = sha_(String(d.token || "")), v = tab_("sessions", SESS_COLS).getDataRange().getValues();
-  for(let i = 1; i < v.length; i++) if(String(v[i][1]) === email && same_(v[i][0], h) && Number(v[i][2]) > Date.now()) return email;
+  const email = email_(d.email), h = sha_(String(d.token || "")), cache = CacheService.getScriptCache(), ck = "au_" + h;
+  if(cache.get(ck) === email) return email;
+  const sh = tab_("sessions", SESS_COLS);
+  for(const x of readRows_(sh, findRows_(sh, 0, h), 3)) if(String(x.v[1]) === email && same_(x.v[0], h) && Number(x.v[2]) > Date.now()){ cache.put(ck, email, AUTH_TTL); return email; }
   fail_("Sesi habis, silakan masuk lagi.", "auth");
 }
 
@@ -243,8 +255,8 @@ const ACTIONS = {
 
 // ---------- invoice per akun ----------
 ACTIONS.inv_list = d => {
-  const email = auth_(d), v = tab_("invoices", INV_COLS).getDataRange().getValues(), items = [];
-  for(let i = 1; i < v.length; i++) if(String(v[i][1]) === email){ try{ items.push(JSON.parse(v[i][3])); }catch(e){} }
+  const email = auth_(d), sh = tab_("invoices", INV_COLS), items = [];
+  readRows_(sh, findRows_(sh, 1, email), 4).forEach(x => { try{ items.push(JSON.parse(x.v[3])); }catch(e){} });
   return {ok: true, items: items};
 };
 ACTIONS.inv_save = d => {
@@ -252,30 +264,30 @@ ACTIONS.inv_save = d => {
   if(!/^[a-z0-9]{4,40}$/.test(id)) fail_("ID invoice tidak valid.", "bad");
   const data = JSON.stringify(inv);
   if(data.length > 40000) fail_("Invoice terlalu besar.", "big");
-  const sh = tab_("invoices", INV_COLS), v = sh.getDataRange().getValues(); let row = 0, n = 0;
-  for(let i = 1; i < v.length; i++) if(String(v[i][1]) === email){ n++; if(String(v[i][0]) === id) row = i + 1; }
+  const sh = tab_("invoices", INV_COLS), mine = readRows_(sh, findRows_(sh, 1, email), 1); let row = 0, n = mine.length;
+  mine.forEach(x => { if(String(x.v[0]) === id) row = x.row; });
   const vals = [id, email, Number(inv.updated) || Date.now(), data];
   if(row) sh.getRange(row, 1, 1, 4).setValues([vals]);
   else { if(n >= INV_MAX) fail_("Batas " + INV_MAX + " invoice per akun tercapai. Hapus yang lama dulu.", "limit"); sh.appendRow(vals); }
   return {ok: true};
 };
 ACTIONS.inv_delete = d => {
-  const email = auth_(d), id = String(d.id || ""), sh = tab_("invoices", INV_COLS), v = sh.getDataRange().getValues();
-  for(let i = v.length - 1; i >= 1; i--) if(String(v[i][1]) === email && String(v[i][0]) === id) sh.deleteRow(i + 1);
+  const email = auth_(d), id = String(d.id || ""), sh = tab_("invoices", INV_COLS);
+  readRows_(sh, findRows_(sh, 1, email), 1).filter(x => String(x.v[0]) === id).reverse().forEach(x => sh.deleteRow(x.row));
   return {ok: true};
 };
 
 // ---------- catatan stok per akun (satu baris per akun stok) ----------
 const STK_COLS = ["id","email","updated","data"], STK_MAX = 500;
 ACTIONS.stok_list = d => {
-  const email = auth_(d), v = tab_("stok", STK_COLS).getDataRange().getValues(), items = [];
-  for(let i = 1; i < v.length; i++) if(String(v[i][1]) === email){ try{ items.push(JSON.parse(v[i][3])); }catch(e){} }
+  const email = auth_(d), sh = tab_("stok", STK_COLS), items = [];
+  readRows_(sh, findRows_(sh, 1, email), 4).forEach(x => { try{ items.push(JSON.parse(x.v[3])); }catch(e){} });
   return {ok: true, items: items};
 };
 ACTIONS.stok_save = d => {
   const email = auth_(d), items = Array.isArray(d.items) ? d.items.slice(0, 50) : [];
-  const sh = tab_("stok", STK_COLS), v = sh.getDataRange().getValues(), rows = {}; let n = 0;
-  for(let i = 1; i < v.length; i++) if(String(v[i][1]) === email){ n++; rows["_" + v[i][0]] = i + 1; }
+  const sh = tab_("stok", STK_COLS), mine = readRows_(sh, findRows_(sh, 1, email), 1), rows = {}; let n = mine.length;
+  mine.forEach(x => { rows["_" + x.v[0]] = x.row; });
   items.forEach(x => {
     const id = String((x && x.id) || ""); if(!/^[a-z0-9]{4,40}$/.test(id)) fail_("ID akun tidak valid.", "bad");
     const data = JSON.stringify(x); if(data.length > 48000) fail_("Data satu akun terlalu besar. Kurangi catatan atau riwayatnya.", "big");
@@ -286,17 +298,15 @@ ACTIONS.stok_save = d => {
   return {ok: true};
 };
 ACTIONS.stok_delete = d => {
-  const email = auth_(d), id = String(d.id || ""), sh = tab_("stok", STK_COLS), v = sh.getDataRange().getValues();
-  for(let i = v.length - 1; i >= 1; i--) if(String(v[i][1]) === email && String(v[i][0]) === id) sh.deleteRow(i + 1);
+  const email = auth_(d), id = String(d.id || ""), sh = tab_("stok", STK_COLS);
+  readRows_(sh, findRows_(sh, 1, email), 1).filter(x => String(x.v[0]) === id).reverse().forEach(x => sh.deleteRow(x.row));
   return {ok: true};
 };
 
 // ---------- pengaturan toko per akun (nama, WA, alamat, logo, QRIS) ----------
 const IMG_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/;
 function shopRow_(sh, email){
-  const v = sh.getDataRange().getValues();
-  for(let i = 1; i < v.length; i++) if(String(v[i][0]) === email) return {row: i + 1, vals: v[i]};
-  return null;
+  const x = firstRow_(sh, 0, email, 6); return x ? {row: x.row, vals: x.v} : null;
 }
 function pct_(v, d, lo, hi){ const n = Number(v); return v === "" || v == null || isNaN(n) ? d : Math.max(lo, Math.min(hi, Math.round(n))); }
 ACTIONS.shop_get = d => {
@@ -320,9 +330,7 @@ ACTIONS.shop_save = d => {
 // ---------- preferensi & data tools per akun (Hitung Untung, Bikin QRIS, Link WhatsApp) ----------
 const PREF_COLS = ["email","key","updated","data"], PREF_KEYS = ["profit","qris","wa"], PREF_MAX = 45000;   // batas sel Sheets 50.000 karakter
 function prefRow_(sh, email, key){
-  const v = sh.getDataRange().getValues();
-  for(let i = 1; i < v.length; i++) if(String(v[i][0]) === email && String(v[i][1]) === key) return {row: i + 1, vals: v[i]};
-  return null;
+  const x = readRows_(sh, findRows_(sh, 0, email), 4).filter(r => String(r.v[1]) === key)[0]; return x ? {row: x.row, vals: x.v} : null;
 }
 function prefKey_(d){ const k = String(d.key || ""); if(PREF_KEYS.indexOf(k) < 0) fail_("Data tidak dikenal.", "bad"); return k; }
 ACTIONS.pref_get = d => {
@@ -342,9 +350,8 @@ ACTIONS.pref_save = d => {
 // ---------- katalog produk (admin wajib login; tampilan pelanggan publik lewat doGet ?cat=slug) ----------
 const CAT_COLS = ["slug","email","updated","data","logo"], CIT_COLS = ["slug","email","pid","pos","data","img"], CAT_MAX = 60;
 function catFind_(col, val){
-  const sh = tab_("catalogs", CAT_COLS), v = sh.getDataRange().getValues();
-  for(let i = 1; i < v.length; i++) if(String(v[i][col]) === val) return {sh: sh, row: i + 1, vals: v[i]};
-  return {sh: sh, row: 0, vals: null};
+  const sh = tab_("catalogs", CAT_COLS), x = firstRow_(sh, col, val, 5);
+  return x ? {sh: sh, row: x.row, vals: x.v} : {sh: sh, row: 0, vals: null};
 }
 function runs_(rows){ const o = []; rows.forEach(r => { const l = o[o.length - 1]; if(l && r === l[0] + l[1]) l[1]++; else o.push([r, 1]); }); return o; }
 function catRows_(slug){
@@ -360,9 +367,12 @@ function catItems_(slug){
 function catData_(vals){ let d = {}; try{ d = JSON.parse(vals[3]); }catch(e){} d.slug = String(vals[0]); d.logo = String(vals[4] || ""); d.u = Number(vals[2]) || 0; return d; }
 function catPublic_(slug){
   if(!/^[a-z0-9-]{4,40}$/.test(slug)) return {ok: false, error: "Link katalog tidak valid."};
+  const cache = CacheService.getScriptCache(), ck = "cat_" + slug, hit = cache.get(ck); if(hit){ try{ return JSON.parse(hit); }catch(e){} }
   const f = catFind_(0, slug); if(!f.row) return {ok: false, error: "Katalog tidak ditemukan."};
   const c = catData_(f.vals); if(c.live === 0) return {ok: false, error: "Katalog ini sedang dinonaktifkan oleh penjual."};
-  return {ok: true, cat: {n: c.n, tg: c.tg, wa: c.wa, c: c.c, logo: c.logo, bn: c.bn || ""}, items: catItems_(slug)};
+  const out = {ok: true, cat: {n: c.n, tg: c.tg, wa: c.wa, c: c.c, logo: c.logo, bn: c.bn || ""}, items: catItems_(slug)};
+  const s = JSON.stringify(out); if(s.length < 90000) cache.put(ck, s, 120);   // dihapus tiap pemilik menyimpan katalog
+  return out;
 }
 ACTIONS.cat_get = d => {
   const email = auth_(d), f = catFind_(1, email); if(!f.row) return {ok: true, cat: null, items: []};
@@ -391,6 +401,7 @@ ACTIONS.cat_save = d => {
     if(ci.sh.getMaxRows() < need) ci.sh.insertRowsAfter(ci.sh.getMaxRows(), need - ci.sh.getMaxRows());
     ci.sh.getRange(start, 1, rows.length, 6).setValues(rows);
   }
+  CacheService.getScriptCache().remove("cat_" + slug);
   return {ok: true, slug: slug, updated: upd};
 };
 
@@ -409,9 +420,8 @@ ACTIONS.img_up = d => {
 const TMS_COLS = ["slug","email","updated","data","logo"], TM_COLS = ["slug","id","ts","st","pin","data"];
 const TM_MAX = 500, TM_PEND_MAX = 100, TM_RATE_SLUG = 12, TM_RATE_DEV = 3, TM_RATE_SEC = 600;   // batas per halaman, antrean menunggu, dan laju kirim per 10 menit
 function rowBy_(name, cols, col, val){
-  const sh = tab_(name, cols), v = sh.getDataRange().getValues();
-  for(let i = 1; i < v.length; i++) if(String(v[i][col]) === val) return {sh: sh, row: i + 1, vals: v[i]};
-  return {sh: sh, row: 0, vals: null};
+  const sh = tab_(name, cols), x = firstRow_(sh, col, val, cols.length);
+  return x ? {sh: sh, row: x.row, vals: x.v} : {sh: sh, row: 0, vals: null};
 }
 function tmRows_(slug){
   const sh = tab_("testis", TM_COLS), n = sh.getLastRow(), list = []; if(n < 2) return {sh: sh, list: list};
@@ -533,9 +543,10 @@ function col_(name, col){   // satu kolom saja (1 = kolom pertama), tanpa judul.
   return sh.getRange(2, col, sh.getLastRow() - 1, 1).getValues().map(r => String(r[0]));
 }
 function tally_(arr){ const o = {}; arr.forEach(x => { x = x.toLowerCase(); o[x] = (o[x] || 0) + 1; }); return o; }
-function kick_(email){   // paksa keluar: hapus semua sesi akun
-  const sh = tab_("sessions", SESS_COLS), v = sh.getDataRange().getValues();
-  for(let i = v.length - 1; i >= 1; i--) if(String(v[i][1]) === email) sh.deleteRow(i + 1);
+function kick_(email){   // paksa keluar: hapus semua sesi akun (dan cache cek sesinya)
+  const sh = tab_("sessions", SESS_COLS), rows = readRows_(sh, findRows_(sh, 1, email), 1);
+  if(rows.length) CacheService.getScriptCache().removeAll(rows.map(x => "au_" + x.v[0]));
+  runs_(rows.map(x => x.row)).reverse().forEach(r => sh.deleteRows(r[0], r[1]));
 }
 function delRows_(name, cols, idx, val){   // hapus semua baris yang kolom idx-nya = val, kembalikan kolom pertama dari baris yang dihapus
   const sh = tab_(name, cols), v = sh.getDataRange().getValues(), keys = [];
@@ -699,10 +710,12 @@ ACTIONS.adm_log = d => {
   return {ok: true, items: v.reverse().map(r => ({t: ms_(r[0]), a: String(r[1]), x: String(r[2]), g: String(r[3]), d: String(r[4])}))};
 };
 
+const READ_ONLY_ = ["inv_list", "stok_list", "shop_get", "pref_get", "tm_get", "adm_me"];   // aksi baca saja: tidak antre di kunci global
 function doPost(e){
-  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  let lock = null;
   try{
     const d = JSON.parse((e.postData && e.postData.contents) || "{}");
+    if(READ_ONLY_.indexOf(d.action) < 0){ lock = LockService.getScriptLock(); lock.waitLock(20000); }
     const fn = Object.prototype.hasOwnProperty.call(ACTIONS, d.action) ? ACTIONS[d.action] : null;
     if(!fn) return out_({ok: false, error: "Aksi tidak dikenal.", code: "noaction"});
     const r = fn(d);
@@ -711,5 +724,5 @@ function doPost(e){
   }catch(err){
     if(!err.pub) console.error(err);
     return out_({ok: false, error: err.pub ? err.message : "Terjadi kesalahan di server, coba lagi.", code: err.code || ""});
-  }finally{ lock.releaseLock(); }
+  }finally{ if(lock) lock.releaseLock(); }
 }

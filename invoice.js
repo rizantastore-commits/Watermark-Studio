@@ -193,8 +193,9 @@
     if(!acct()) return;
     if(await flush()){
       try{
-        J.set(K(), (await api("inv_list", au())).items.map(norm));
-        const r = await api("shop_get", au()); if(r.shop){ J.set(SK(), normShop(r.shop)); SHOP = null }
+        const pl = api("inv_list", au()), ps = api("shop_get", au()); ps.catch(() => {});   // dua permintaan jalan bersamaan, bukan antre satu-satu
+        J.set(K(), (await pl).items.map(norm));
+        const r = await ps; if(r.shop){ J.set(SK(), normShop(r.shop)); SHOP = null }
       }catch(e){ if(e.code === "auth") return expire() }
     }
     prepMini(); if(view === "list") renderList();
