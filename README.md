@@ -148,3 +148,9 @@ Catatan: email dikirim lewat akun Google pemilik script. Kuota gratis sekitar 10
 - Kolom `detail` = penjelasan panjang, `steps` = langkah pakai dipisah tanda `|`.
 - Halaman "Yang baru": isi tab `updates` di Sheets (id, date, version, title, items). Titik oranye muncul di menu kalau ada versi baru.
 - Favorit disimpan di perangkat pengunjung. Tekan `/` untuk langsung mencari.
+
+
+### Tema hutan lowpoly (v1.18.0)
+- Palet baru hutan (hijau, cokelat kayu, kuning madu, oranye) lewat variabel di `style.css`, jadi semua halaman ikut.
+- Logo RV kayu lowpoly: `logo.svg` (dipakai di navbar semua halaman) dan `favicon.svg`. Adegan hero: `forest.svg`.
+- Tombol Google: tampilan dibuat sendiri (`.g-fake`), tombol asli Google ada di atasnya transparan (`.g-real`), jadi selalu lurus dan di tengah.

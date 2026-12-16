@@ -55,19 +55,51 @@
   function show(){ ({ringkas: vRingkas, member: vMember, konten: vKonten, info: vInfo, admin: vAdmin, log: vLog})[tab]() }
 
   // ----- ringkasan -----
+  const pine = (x, y, w, h, a, c) => `<polygon points="${x},${y} ${x - w},${y + h} ${x},${y + h}" fill="${a}"/><polygon points="${x},${y} ${x + w},${y + h} ${x},${y + h}" fill="${c}"/>`;
+  const tree = (x, y, w, h, a, c) => `<g class="pn" style="animation-delay:${(x % 7) * -.6}s">${pine(x, y, w, h * .62, a, c)}${pine(x, y + h * .34, w * 1.35, h * .7, a, c)}<rect x="${x - 2}" y="${y + h * 1.03}" width="4" height="8" fill="#6B3E1F"/></g>`;
+  function forestArt(){
+    let t = "";
+    [[18, 118, 14, 34, "#2F7A4D", "#245F3C"], [92, 112, 12, 30, "#2F7A4D", "#245F3C"], [170, 120, 13, 32, "#2F7A4D", "#245F3C"], [262, 114, 14, 36, "#2F7A4D", "#245F3C"], [350, 118, 12, 30, "#2F7A4D", "#245F3C"], [440, 112, 14, 36, "#2F7A4D", "#245F3C"], [528, 118, 13, 32, "#2F7A4D", "#245F3C"], [585, 114, 12, 30, "#2F7A4D", "#245F3C"]].forEach(v => t += tree(...v));
+    [[54, 104, 18, 46, "#3FA66C", "#2F8F5B"], [136, 98, 20, 52, "#3FA66C", "#2F8F5B"], [222, 104, 18, 46, "#3FA66C", "#2F8F5B"], [310, 96, 21, 54, "#3FA66C", "#2F8F5B"], [398, 104, 18, 46, "#3FA66C", "#2F8F5B"], [488, 98, 20, 52, "#3FA66C", "#2F8F5B"]].forEach(v => t += tree(...v));
+    return `<svg class="d-art" viewBox="0 0 600 170" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <polygon points="0,170 0,92 90,40 190,110 270,52 380,118 470,36 600,104 600,170" fill="#1B5A3A" opacity=".75"/><polygon points="90,40 190,110 90,170 0,92" fill="#144A2F" opacity=".5"/><polygon points="470,36 600,104 600,170 440,170" fill="#144A2F" opacity=".45"/>
+      <polygon class="sun" points="520,18 540,40 520,62 500,40" fill="#F0B445"/><polygon points="520,18 540,40 520,40" fill="#FFD97A"/>${t}
+      <polygon points="0,170 0,150 120,138 240,152 380,140 520,154 600,144 600,170" fill="#0F3B26"/></svg>`;
+  }
+  function countUp(root){
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.querySelectorAll("[data-n]").forEach(el => { const to = +el.dataset.n, t0 = performance.now();
+      const f = t => { const p = Math.min(1, (t - t0) / 900); el.textContent = n(Math.round(to * (1 - Math.pow(1 - p, 3)))); if(p < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) });
+  }
   async function vRingkas(){
     if(!M.stats){ loading(); try{ M.stats = await api("adm_stats") }catch(e){ return fail(e) } }
     const r = M.stats, s = r.s, d = r.data, max = Math.max(1, ...r.signups.map(x => x[1]));
-    const T = (v, l, c = "") => `<div class="tile-s ${c}"><b>${n(v)}</b><span>${l}</span></div>`;
-    view().innerHTML = `<h2>Member</h2><div class="tiles">
+    let k = 0;
+    const T = (v, l, c = "") => `<div class="tile-s ${c}" style="--i:${k++}"><b data-n="${v || 0}">${n(v)}</b><span>${l}</span></div>`;
+    const h = new Date().getHours(), hi = h < 11 ? "pagi" : h < 15 ? "siang" : h < 18 ? "sore" : "malam";
+    const nm = esc(String(U.name || U.email || "Admin").split(" ")[0]);
+    const tot = r.signups.reduce((a, x) => a + x[1], 0), best = r.signups.reduce((a, x) => x[1] > a[1] ? x : a, ["-", 0]);
+    const tt = (s.google + s.email) || 1, C = 2 * Math.PI * 42, gA = C * s.google / tt;
+    const warn = [[s.users - s.verified, "member belum konfirmasi email", "member"], [s.blocked, "akun sedang diblokir", "member"], [d.testiPending, "testimoni menunggu dicek", "testimoni.html"]].filter(x => x[0] > 0);
+    const goto = x => x[2].endsWith(".html") ? `<a class="att" href="${x[2]}">` : `<button class="att" data-go="${x[2]}">`, goend = x => x[2].endsWith(".html") ? "</a>" : "</button>";
+    view().innerHTML = `<section class="d-hero"><div class="d-txt"><small>Selamat ${hi}</small><h2>Halo, ${nm}</h2>
+        <p><b>${n(s.act1)}</b> member aktif hari ini, <b>${n(s.new7)}</b> pendaftar baru minggu ini.</p></div>${forestArt()}<i class="ff" style="--x:12%;--y:30%;--t:4s"></i><i class="ff" style="--x:46%;--y:58%;--t:5.5s"></i><i class="ff" style="--x:74%;--y:36%;--t:6.5s"></i><i class="ff" style="--x:90%;--y:62%;--t:4.8s"></i></section>
+      <div class="d-quick">${[["member", "Kelola member"], ["konten", "Isi dasbor"], ["info", "Pengumuman"], ["log", "Aktivitas"]].map(x => `<button class="chip" data-go="${x[0]}">${x[1]}</button>`).join("")}</div>
+      <h2>Member</h2><div class="tiles">
       ${T(s.users, "Total member", "hi")}${T(s.act1, "Aktif 24 jam")}${T(s.act7, "Aktif 7 hari", "hi")}${T(s.act30, "Aktif 30 hari")}
       ${T(s.new7, "Daftar baru 7 hari")}${T(s.new30, "Daftar baru 30 hari")}${T(r.sessions, "Sesi login berlaku")}${T(s.users - s.verified, "Belum konfirmasi email", s.users - s.verified ? "warn" : "")}
-      ${T(s.blocked, "Diblokir", s.blocked ? "warn" : "")}${T(s.google, "Daftar via Google")}${T(s.email, "Daftar via email")}${T(r.admins, "Admin")}</div>
-      <h2>Pendaftar 14 hari terakhir</h2><div class="bars" role="img" aria-label="Grafik pendaftar per hari">${r.signups.map(x => `<div class="bar" title="${esc(x[0])}: ${x[1]}"><b>${x[1] || ""}</b><i style="height:${Math.max(2, Math.round(x[1] / max * 100))}%"></i><em>${esc(x[0].slice(8))}</em></div>`).join("")}</div>
-      <p class="bars-note">Angka di bawah batang adalah tanggal. "Aktif" dihitung dari login terakhir. Akun yang daftar sebelum panel ini aktif akan tercatat setelah mereka login lagi.</p>
+      ${T(s.blocked, "Diblokir", s.blocked ? "warn" : "")}${T(r.admins, "Admin")}</div>
+      <div class="d-duo"><div class="d-card"><h3>Perlu perhatian</h3>${warn.length ? warn.map(x => `${goto(x)}<b>${n(x[0])}</b><span>${x[1]}</span><em>›</em>${goend(x)}`).join("") : '<p class="note">Semua aman. Hutan tenang hari ini.</p>'}</div>
+        <div class="d-card"><h3>Cara daftar</h3><div class="d-don"><svg viewBox="0 0 100 100" class="donut" role="img" aria-label="Google ${s.google}, email ${s.email}"><circle cx="50" cy="50" r="42" class="dn-bg"/><circle cx="50" cy="50" r="42" class="dn-e" stroke-dasharray="${C}"/><circle cx="50" cy="50" r="42" class="dn-g" stroke-dasharray="${C}" stroke-dashoffset="${C - gA}" style="--from:${C}"/></svg>
+        <ul><li><i class="k g"></i>Google <b>${n(s.google)}</b></li><li><i class="k e"></i>Email <b>${n(s.email)}</b></li></ul></div></div></div>
+      <h2>Pendaftar 14 hari terakhir</h2><div class="bars" role="img" aria-label="Grafik pendaftar per hari">${r.signups.map((x, i) => `<div class="bar" title="${esc(x[0])}: ${x[1]}"><b>${x[1] || ""}</b><i style="height:${Math.max(2, Math.round(x[1] / max * 100))}%;--i:${i}"></i><em>${esc(x[0].slice(8))}</em></div>`).join("")}</div>
+      <div class="d-chips"><span>Total <b>${n(tot)}</b></span><span>Rata-rata <b>${(tot / 14).toFixed(1).replace(".", ",")}</b>/hari</span><span>Terbanyak <b>${n(best[1])}</b> (tgl ${esc(String(best[0]).slice(8))})</span></div>
+      <p class="bars-note">Angka di bawah batang adalah tanggal. "Aktif" dihitung dari login terakhir.</p>
       <h2>Pemakaian tools</h2><div class="tiles">
       ${T(d.invoices, "Invoice tersimpan")}${T(d.shops, "Pengaturan toko")}${T(d.catalogs, "Katalog dibuat")}${T(d.products, "Produk di katalog")}
       ${T(d.tmshops, "Halaman testimoni")}${T(d.testi, "Testimoni masuk")}${T(d.testiPending, "Testimoni menunggu", d.testiPending ? "warn" : "")}${T(d.stok, "Akun stok dicatat")}</div>`;
+    view().onclick = e => { const g = e.target.closest("[data-go]"); if(g){ tab = g.dataset.go; shell(); show(); scrollTo({top: 0, behavior: "smooth"}) } };
+    countUp(view());
   }
 
   // ----- member -----
@@ -264,6 +296,9 @@
   // ----- mulai -----
   function init(){
     $("#themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try{ localStorage.setItem("rv_theme", t) }catch(e){} };
+    const out = () => { try{ localStorage.removeItem("rv_user") }catch(e){} location.href = "index.html" };
+    ["#outBtn", "#barOut"].forEach(q => $(q).onclick = out);
+    $("#barRefresh").onclick = () => { const b = $("#refresh"); b ? b.click() : location.reload() };
     if(!CONFIG.SHEET_API_URL) return gate("cfg");
     if(!U || !U.token) return gate("nologin");
     api("adm_me").then(j => { if(!j.admin) return gate("forbidden"); shell(); show() }).catch(fail);

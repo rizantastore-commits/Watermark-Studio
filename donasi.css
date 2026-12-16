@@ -4,9 +4,9 @@
 .donate-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
 .donate-chips[hidden]{display:none}
 .dn-mini{border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font:700 .92rem Figtree,sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s,transform .2s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-@media(hover:hover){.dn-mini:hover{background:#fff;color:#E5532F;transform:translateY(-2px)}}
+@media(hover:hover){.dn-mini:hover{background:#fff;color:#6B3F26;transform:translateY(-2px)}}
 #donasiModal{width:min(460px,calc(100% - 24px));padding:0;overflow:auto}
-.dn-head{position:relative;display:flex;align-items:center;gap:16px;padding:26px 26px 22px;color:#fff;background:linear-gradient(120deg,#FF7A59,#FF5C8A 60%,#B45CFF);overflow:hidden}
+.dn-head{position:relative;display:flex;align-items:center;gap:16px;padding:26px 26px 22px;color:#fff;background:linear-gradient(120deg,#E8794A,#E0894A 60%,#C9953F);overflow:hidden}
 .dn-head::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.14)}
 .dn-head svg{flex:none;width:62px;height:62px;position:relative;z-index:1;transform:rotate(-8deg)}
 .dn-head>div{position:relative;z-index:1}.dn-head h3{font-size:1.6rem;line-height:1.1}.dn-head p{opacity:.92;font-size:.94rem;margin-top:4px}

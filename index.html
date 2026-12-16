@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#FBF5EA">
 <title>ReyVion.id — Tools Jualan & Kelola Toko Digital</title>
 <meta name="description" content="Kumpulan tools gratis untuk jualan online: invoice, link testimoni, katalog, dan lainnya.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -12,17 +12,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1.16.0">
-<link rel="stylesheet" href="donasi.css?v=1.17.0">
-<link rel="stylesheet" href="home.css?v=1.17.0">
+<link rel="stylesheet" href="style.css?v=1.19.0">
+<link rel="stylesheet" href="donasi.css?v=1.19.0">
+<link rel="stylesheet" href="home.css?v=1.19.0">
+<link rel="stylesheet" href="efek.css?v=1.20.0">
 </head>
 <body class="home">
 
-<div class="bg-facets" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><polygon points="0,120 260,40 200,330" fill="#6C4DFF" opacity=".07"/><polygon points="0,120 200,330 0,420" fill="#6C4DFF" opacity=".1"/><polygon points="1200,260 940,180 1020,470" fill="#FF7A59" opacity=".08"/><polygon points="1200,260 1020,470 1200,560" fill="#FF7A59" opacity=".11"/><polygon points="0,700 240,640 120,900 0,900" fill="#00C2B2" opacity=".08"/><polygon points="1200,720 980,800 1060,900 1200,900" fill="#FFB547" opacity=".1"/><polygon points="560,860 700,760 820,900" fill="#6C4DFF" opacity=".05"/></svg></div>
+<div class="bg-facets" aria-hidden="true"><svg viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid slice"><polygon points="0,120 260,40 200,330" fill="#2F8F5B" opacity=".08"/><polygon points="0,120 200,330 0,420" fill="#2F8F5B" opacity=".12"/><polygon points="1200,260 940,180 1020,470" fill="#E3A62F" opacity=".1"/><polygon points="1200,260 1020,470 1200,560" fill="#E3A62F" opacity=".14"/><polygon points="0,700 240,640 120,900 0,900" fill="#7A5A3C" opacity=".08"/><polygon points="1200,720 980,800 1060,900 1200,900" fill="#2F8F5B" opacity=".12"/><polygon points="560,860 700,760 820,900" fill="#E8794A" opacity=".07"/></svg></div>
 
 <header class="nav">
   <a class="brand" href="#top" aria-label="ReyVion.id">
-    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><polygon points="20,2 38,14 20,22" fill="#6C4DFF"/><polygon points="20,2 2,14 20,22" fill="#9A85FF"/><polygon points="2,14 20,22 14,38" fill="#00C2B2"/><polygon points="38,14 20,22 26,38" fill="#FF7A59"/><polygon points="14,38 20,22 26,38" fill="#FFB547"/></svg>
+    <img class="brand-logo" src="logo.svg" width="38" height="32" alt="">
     <span>ReyVion<i>.id</i></span>
   </a>
   <nav class="nav-links" aria-label="Menu utama">
@@ -50,7 +51,7 @@
   <div class="hero-inner">
     <div class="hero-text">
       <div class="notice" id="notice" role="status" hidden></div>
-      <p class="pill">✦ Gratis, tanpa ribet login</p>
+      <p class="pill"><i></i>Gratis, tanpa ribet login</p>
       <h1>Jualan online jadi lebih santai.</h1>
       <p class="lead">Semua tools buat bantu toko digitalmu ada di sini. Bikin invoice, kumpulin testimoni, hitung untung. Tinggal pilih, langsung pakai.</p>
       <label class="hero-search">
@@ -62,43 +63,40 @@
     </div>
     <div class="hero-art" aria-hidden="true">
       <div class="gem-glow"></div>
-      <div class="gem-float">
-        <svg class="gem" viewBox="0 0 300 300">
-          <polygon points="45,120 95,70 100,120" fill="#B9A8FF"/>
-          <polygon points="95,70 150,70 100,120" fill="#E3DAFF"/>
-          <polygon points="150,70 150,120 100,120" fill="#FFFFFF" fill-opacity=".92"/>
-          <polygon points="150,70 200,120 150,120" fill="#CDBFFF"/>
-          <polygon points="150,70 205,70 200,120" fill="#FFD3C2"/>
-          <polygon points="205,70 255,120 200,120" fill="#FF9F85"/>
-          <polygon points="45,120 100,120 150,270" fill="#5438E0"/>
-          <polygon points="100,120 150,120 150,270" fill="#7C62FF"/>
-          <polygon points="150,120 200,120 150,270" fill="#14C6B8"/>
-          <polygon points="200,120 255,120 150,270" fill="#FF8A6B"/>
-          <polygon class="gl" points="95,70 150,70 100,120" fill="#fff"/>
-          <polygon class="gl g2" points="150,120 200,120 150,270" fill="#fff" fill-opacity=".55"/>
-          <polygon class="gl g3" points="45,120 100,120 150,270" fill="#fff" fill-opacity=".45"/>
-        </svg>
+      <div class="scene-float">
+        <img class="scene" src="forest.svg" alt="" width="400" height="400">
+        <img class="scene-logo" src="logo.svg" alt="" width="200" height="168">
       </div>
       <div class="gem-shadow"></div>
-      <i class="shard" style="--s:34px;--c:#00C2B2;--d:5.5s;--dl:-1s;left:4%;top:18%"></i>
-      <i class="shard hx" style="--s:26px;--c:#FFB547;--d:7s;--dl:-3s;right:6%;top:12%"></i>
-      <i class="shard" style="--s:20px;--c:#FF7A59;--d:6s;--dl:-2s;right:2%;top:56%"></i>
-      <i class="shard hx" style="--s:30px;--c:#9A85FF;--d:8s;--dl:-4s;left:0;top:62%"></i>
-      <i class="shard" style="--s:16px;--c:#fff;--d:4.5s;--dl:-.5s;left:22%;top:4%"></i>
-      <i class="shard" style="--s:22px;--c:#00C2B2;--d:6.5s;--dl:-5s;right:20%;bottom:6%"></i>
+      <i class="leaf" style="--s:30px;--c:#7CCB92;--d:5.5s;--dl:-1s;left:2%;top:16%"></i>
+      <i class="leaf" style="--s:24px;--c:#F0B445;--d:7s;--dl:-3s;right:4%;top:8%"></i>
+      <i class="leaf" style="--s:20px;--c:#E8794A;--d:6s;--dl:-2s;right:0;top:58%"></i>
+      <i class="leaf" style="--s:28px;--c:#5BA84A;--d:8s;--dl:-4s;left:-2%;top:64%"></i>
+      <i class="leaf" style="--s:16px;--c:#FBE3A2;--d:4.5s;--dl:-.5s;left:24%;top:2%"></i>
     </div>
   </div>
   <svg class="hero-edge" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <polygon class="e1" points="0,90 0,52 110,22 230,60 380,14 520,58 690,18 850,64 1010,20 1120,54 1200,30 1200,90"/>
-    <polygon class="e2" points="0,90 0,70 150,42 300,74 470,40 640,78 800,46 960,80 1100,50 1200,68 1200,90"/>
+    <polygon class="e1" points="0,90 0,72 23,41 46,72 70,38 93,72 118,31 141,72 156,47 179,72 208,41 231,72 249,22 272,72 295,26 318,72 340,31 363,72 380,31 403,72 432,34 455,72 483,30 506,72 521,28 544,72 569,39 592,72 606,25 629,72 651,29 674,72 704,29 727,72 758,37 781,72 810,36 833,72 864,25 887,72 902,44 925,72 943,23 966,72 988,31 1011,72 1030,34 1053,72 1074,38 1097,72 1122,32 1145,72 1175,30 1198,72 1200,90"/>
+    <polygon class="e2" points="0,90 0,88 17,62 34,88 49,68 66,88 88,70 105,88 122,54 139,88 151,60 168,88 186,69 203,88 219,57 236,88 252,57 269,88 281,66 298,88 310,61 327,88 350,59 367,88 387,63 404,88 425,68 442,88 456,58 473,88 493,62 510,88 521,65 538,88 551,65 568,88 590,66 607,88 629,54 646,88 657,63 674,88 691,70 708,88 724,54 741,88 752,59 769,88 781,60 798,88 821,66 838,88 848,68 865,88 883,70 900,88 911,61 928,88 951,62 968,88 983,59 1000,88 1012,60 1029,88 1041,59 1058,88 1081,69 1098,88 1116,59 1133,88 1145,65 1162,88 1186,52 1203,88 1215,57 1232,88 1200,90"/>
   </svg>
 </section>
 
 <main>
-  <section class="section" id="tools">
+  <div class="why" aria-label="Kenapa ReyVion.id">
+    <div class="why-item"><i class="why-ic" style="--c:#2F8F5B"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.500 3.200 7.800 8 9 4.800-1.200 8-4.500 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></i><div><b>Gratis dipakai</b><span>Semua tools dasar tanpa biaya langganan.</span></div></div>
+    <div class="why-item"><i class="why-ic" style="--c:#E3A62F"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div><b>Tanpa ribet login</b><span>Buka lalu pakai. Masuk kalau mau data tersimpan.</span></div></div>
+    <div class="why-item"><i class="why-ic" style="--c:#2F9C8F"><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/></svg></i><div><b>Enak di HP</b><span>Tampilan rapi dari layar kecil sampai laptop.</span></div></div>
+  </div>
+
+    <section class="section" id="tools">
     <div class="section-head"><h2>Pilih tools kamu</h2><p>Ketuk satu untuk lihat penjelasannya, lalu buka kalau cocok.</p></div>
     <div class="chips" id="chips" role="tablist"></div>
+    <div class="group-head" id="grpActive"><h3>Siap dipakai</h3><span class="count-pill" id="cntActive">0</span><p>Langsung bisa kamu buka sekarang.</p></div>
     <div class="bento" id="toolGrid"></div>
+    <div class="soon-wrap" id="soonWrap" hidden>
+      <div class="group-head soon"><h3>Segera hadir</h3><span class="count-pill" id="cntSoon">0</span><p>Lagi disiapkan. Ketuk satu untuk lihat rencananya.</p></div>
+      <div class="soon-grid" id="soonGrid"></div>
+    </div>
     <p class="empty" id="toolEmpty" hidden>Belum ketemu. Coba kata kunci lain ya.</p>
   </section>
 
@@ -140,8 +138,8 @@
 </main>
 
 <footer class="footer">
-  <span>© <span id="year"></span> ReyVion.id, dibuat dengan semangat jualan</span>
-  <a id="waLink" href="#" target="_blank" rel="noopener">Punya ide tools? Chat aku</a>
+  <div class="foot-brand"><img class="brand-logo" src="logo.svg" alt="" width="44" height="37"><div><b>ReyVion.id</b><small>Tools jualan yang tumbuh seperti hutan.</small></div></div>
+  <div class="foot-end"><span>© <span id="year"></span> ReyVion.id, dibuat dengan semangat jualan</span><a id="waLink" href="#" target="_blank" rel="noopener">Punya ide tools? Chat aku</a></div>
 </footer>
 
 <dialog id="toolModal" aria-label="Detail tools"></dialog>
@@ -151,10 +149,11 @@
 
 <script src="config.js?v=1.10.1"></script>
 <script src="qrgen.js?v=1.17.0"></script>
-<script src="donasi.js?v=1.17.0"></script>
-<script src="data.js?v=1.17.0"></script>
-<script src="app.js?v=1.17.0"></script>
-<script src="home.js?v=1.17.0"></script>
+<script src="donasi.js?v=1.19.0"></script>
+<script src="data.js?v=1.19.0"></script>
+<script src="app.js?v=1.19.0"></script>
+<script src="home.js?v=1.19.0"></script>
 <script src="https://accounts.google.com/gsi/client" async defer onload="RV.initGoogle()"></script>
+<script src="efek.js?v=1.20.0" defer></script>
 </body>
 </html>

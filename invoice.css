@@ -48,7 +48,7 @@
 .btn-danger{background:color-mix(in srgb,#D6304A 12%,var(--surface));color:#C0283F}
 
 /* kertas invoice: selalu terang supaya hasil cetak konsisten; warna tema lewat --ac */
-.paper{--ac:#6C4DFF;background:#fff;color:#1B1838;border:1px solid #E7E4F3;border-radius:22px;font-size:.92rem;line-height:1.5;box-shadow:0 28px 56px -38px rgba(60,40,140,.55);position:relative;overflow:hidden}
+.paper{--ac:#2F8F5B;background:#fff;color:#1B1838;border:1px solid #E7E4F3;border-radius:22px;font-size:.92rem;line-height:1.5;box-shadow:0 28px 56px -38px rgba(60,40,140,.55);position:relative;overflow:hidden}
 .paper .pbar{height:10px;background:var(--ac)}
 .paper .pin{padding:30px 32px 26px}
 .paper .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:24px}

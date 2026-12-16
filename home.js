@@ -1,4 +1,4 @@
-// Beranda ReyVion.id: hero lowpoly (kanvas), tilt kartu, animasi muncul. Murni hiasan, tidak mengubah data.
+// Beranda ReyVion.id: hero hutan lowpoly (kanvas), tilt kartu, animasi muncul. Murni hiasan, tidak mengubah data.
 (() => {
   "use strict";
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,8 +46,8 @@
   const clamp = (v, a = 0, b = 255) => v < a ? a : v > b ? b : v;
   const mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
   const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
-  const STOPS = [[0, [14, 10, 44]], [.5, [42, 29, 122]], [.8, [94, 66, 236]], [1, [136, 100, 255]]];
-  const CORAL = [255, 122, 89], TEAL = [0, 194, 178];
+  const STOPS = [[0, [8, 36, 26]], [.5, [20, 76, 52]], [.8, [38, 124, 78]], [1, [86, 168, 104]]];
+  const CORAL = [236, 160, 72], TEAL = [47, 167, 154];
   const base = t => { for(let i = 1; i < STOPS.length; i++){ if(t <= STOPS[i][0]){ const a = STOPS[i - 1], b = STOPS[i]; return mix(a[1], b[1], (t - a[0]) / (b[0] - a[0])) } } return STOPS[STOPS.length - 1][1] };
 
   let W = 1, H = 1, dpr = 1, pts = [], tris = [];

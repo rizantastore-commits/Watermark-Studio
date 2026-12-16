@@ -11,11 +11,18 @@ const RV = (() => {
     chart:P('<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'),
     pen:P('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13 7 4 4"/>'),
     book:P('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>'),
+    refund:P('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M9.5 14.5c.5 1 1.500 1.500 2.500 1.500 1.400 0 2.500-.7 2.500-1.800S13.400 12.600 12 12.300 9.500 11.600 9.500 10.400 10.600 8.600 12 8.600c1 0 2 .5 2.500 1.400M12 7.500v1.100M12 15.900v1.100"/>'),
+    bell:P('<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.300 20a2 2 0 0 0 3.400 0"/>'),
+    shield:P('<path d="M12 3 4 6v6c0 4.500 3.200 7.800 8 9 4.800-1.200 8-4.500 8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+    tag:P('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.500" cy="8.500" r="1.200"/>'),
+    wallet:P('<path d="M3 7a2 2 0 0 1 2-2h13v4"/><path d="M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2z"/><path d="M16 14.500h.01"/>'),
     link:P('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/>')
   };
   const ARROW = P('<path d="M5 12h14M13 6l6 6-6 6"/>'), HEART = P('<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>');
   const ls = {get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   let tools = DEFAULT_TOOLS, tuts = DEFAULT_TUTORIALS, ups = DEFAULT_UPDATES, cat = "Semua", favs = ls.get("rv_fav", []);
+  const OLD_COL = {"#6c4dff":"#2F8F5B","#ff7a59":"#E8794A","#00b8a9":"#2F9C8F","#00c2b2":"#2F9C8F","#ffb547":"#E3A62F","#22b35e":"#5BA84A","#475569":"#7A5A3C","#ff5c8a":"#C65D4A","#3b82f6":"#4C8FB5"};
+  const recolor = c => OLD_COL[String(c||"").trim().toLowerCase()] || c;
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => /^(https?:\/\/|#|\/|\.|data:image\/)/i.test(u || "") || /^[\w\-.\/?=&#%]+$/.test(u || "") ? u : "#";   // path relatif (mis. invoice.html) boleh, tanpa ":" jadi javascript: tetap ditolak
   const parts = v => String(v ?? "").split(/\||\n/).map(s => s.trim()).filter(Boolean);
@@ -50,7 +57,7 @@ const RV = (() => {
   function setTheme(t){
     document.documentElement.dataset.theme = t;
     try{localStorage.setItem("rv_theme",t)}catch(e){}
-    $('meta[name="theme-color"]').content = t === "dark" ? "#0F0D1F" : "#ffffff";
+    $('meta[name="theme-color"]').content = t === "dark" ? "#101C16" : "#FBF5EA";
   }
 
   function renderChips(){
@@ -61,16 +68,25 @@ const RV = (() => {
     const q = $("#searchInput").value.trim().toLowerCase();
     const inCat = t => cat==="Semua" || (cat==="Favorit" ? favs.includes(String(t.id)) : t.category===cat);
     const list = tools.filter(t => inCat(t) && (t.name+" "+t.desc).toLowerCase().includes(q));
-    $("#toolGrid").innerHTML = list.map((t,i) => {
-      const soon = isSoon(t), big = i===0 && cat==="Semua" && !q && !soon, f = favs.includes(String(t.id));
+    const act = list.filter(t => !isSoon(t)), soon = cat==="Favorit" ? [] : list.filter(isSoon);
+    $("#toolGrid").innerHTML = act.map((t,i) => {
+      const big = i===0 && cat==="Semua" && !q, f = favs.includes(String(t.id));
       return `<article class="card${big?" big":""}" style="--c:${esc(t.color)}" data-k="tool-${esc(t.id)}">
         ${t.banner ? `<img class="thumb" src="${esc(safeUrl(t.banner))}" alt="" loading="lazy">` : `<div class="tile">${ICONS[t.icon]||ICONS.link}</div>`}
         <div class="meta"><span class="tag">${esc(t.category)}</span>${String(t.status).toLowerCase()==="baru"?'<span class="tag new">Baru</span>':""}</div>
         <h3><a class="stretch" href="#tool-${encodeURIComponent(t.id)}">${esc(t.name)}</a></h3><p>${esc(t.desc)}</p>
-        <span class="go${soon?" off":""}">${soon?"Segera hadir":"Lihat detail"+ARROW}</span>
+        <span class="go">Lihat detail${ARROW}</span>
         <button class="fav" data-id="${esc(t.id)}" aria-pressed="${f}" aria-label="Favorit: ${esc(t.name)}">${HEART}</button>
       </article>`}).join("");
-    pop($("#toolGrid"));
+    $("#soonGrid").innerHTML = soon.map(t => `<article class="card soon" style="--c:${esc(t.color)}" data-k="tool-${esc(t.id)}">
+        <div class="tile">${ICONS[t.icon]||ICONS.link}</div>
+        <div class="meta"><span class="tag">${esc(t.category)}</span><span class="tag soon-tag">Segera</span></div>
+        <h3><a class="stretch" href="#tool-${encodeURIComponent(t.id)}">${esc(t.name)}</a></h3><p>${esc(t.desc)}</p>
+      </article>`).join("");
+    pop($("#toolGrid")); pop($("#soonGrid"));
+    $("#grpActive").hidden = !act.length; $("#toolGrid").hidden = !act.length;
+    $("#soonWrap").hidden = !soon.length;
+    $("#cntActive").textContent = act.length; $("#cntSoon").textContent = soon.length;
     $("#toolEmpty").textContent = cat==="Favorit" && !favs.length ? "Belum ada favorit. Ketuk ikon hati di kartu tools untuk menyimpannya." : "Belum ketemu. Coba kata kunci lain ya.";
     $("#toolEmpty").hidden = list.length > 0;
     $("#statTools").textContent = tools.filter(t => !isSoon(t)).length;
@@ -85,7 +101,7 @@ const RV = (() => {
     });
   }
   function renderTuts(){
-    $("#tutGrid").innerHTML = tuts.map(t => `<article class="card" style="--c:${esc(t.color||"#6C4DFF")}" data-k="tut-${esc(t.id)}">
+    $("#tutGrid").innerHTML = tuts.map(t => `<article class="card" style="--c:${esc(t.color||"#2F8F5B")}" data-k="tut-${esc(t.id)}">
       ${t.image ? `<img src="${esc(safeUrl(t.image))}" alt="" loading="lazy">` : `<div class="tile">${ICONS.book}</div>`}
       <h3><a class="stretch" href="#belajar-${encodeURIComponent(t.id)}">${esc(t.title)}</a></h3><p>${esc(t.desc)}</p>
       <span class="go">Baca panduan${ARROW}</span>
@@ -93,7 +109,7 @@ const RV = (() => {
     pop($("#tutGrid"));
   }
   function renderUps(){
-    $("#logList").innerHTML = ups.map((u,i) => `<li class="log-item${i===0?" latest":""}" style="--c:#6C4DFF" data-k="log-${esc(u.version)}">
+    $("#logList").innerHTML = ups.map((u,i) => `<li class="log-item${i===0?" latest":""}" style="--c:#2F8F5B" data-k="log-${esc(u.version)}">
       <div class="log-meta"><b>v${esc(u.version)}</b><time>${esc(fmtDate(u.date))}</time>${i===0?'<span class="tag new">Terbaru</span>':""}</div>
       <h3>${esc(u.title)}</h3><ul>${parts(u.items).map(x=>`<li>${esc(x)}</li>`).join("")}</ul></li>`).join("");
     pop($("#logList"));
@@ -103,7 +119,9 @@ const RV = (() => {
   function renderAll(){
     tools = tools.map(t => String(t.name).trim().toLowerCase() === "catatan stok" && isSoon(t) ? {...t, url: "stok.html", status: "baru", desc: "Rekap akun, profil, pembeli, dan masa aktifnya."} : t);
     tools = tools.map(t => { const u = String(t.url || "").trim(), p = INTERNAL_PAGES[String(t.name).trim().toLowerCase()]; return p && (u === "" || u === "#") ? {...t, url: p} : t });
-    tuts = fillTuts();
+    DEFAULT_TOOLS.filter(d => isSoon(d) && !tools.some(t => String(t.name).trim().toLowerCase() === String(d.name).trim().toLowerCase())).forEach(d => tools.push(d));
+    tools = tools.map(t => ({...t, color: recolor(t.color)}));
+    tuts = fillTuts().map(t => ({...t, color: recolor(t.color)}));
     renderChips();renderTools();renderTuts();renderUps();route()}
 
   // ----- Detail tools (bottom sheet di HP, kartu di desktop) -----
@@ -122,7 +140,7 @@ const RV = (() => {
   }
   function openTut(t){
     const dlg = $("#toolModal"), st = parts(t.steps), has = !blank(t.url), ext = /^https?:/i.test(t.url);
-    dlg.style.setProperty("--c", t.color || "#6C4DFF");
+    dlg.style.setProperty("--c", t.color || "#2F8F5B");
     dlg.classList.add("sheet-on");
     dlg.innerHTML = `<div class="banner">${t.image ? `<img src="${esc(safeUrl(t.image))}" alt="">` : `<div class="tile">${ICONS.book}</div>`}<button class="close" data-close aria-label="Tutup">×</button></div>
       <div class="sheet-body">
@@ -203,6 +221,9 @@ const RV = (() => {
     const pic = u.picture ? `<img src="${esc(safeUrl(u.picture))}" alt="" referrerpolicy="no-referrer">` : `<div class="av-i">${esc((u.name || u.email || "?").charAt(0).toUpperCase())}</div>`;
     $("#authBox").innerHTML = `<div class="avatar">${pic}<span>${first}</span><button id="logoutBtn">Keluar</button></div>`;
     $("#logoutBtn").onclick = logout;
+    document.body.classList.add("is-in");
+    const tb = $(".tabbar");
+    if(tb && !$("#tabOut")){ tb.insertAdjacentHTML("beforeend", '<button type="button" id="tabOut" class="tab-out"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>'); $("#tabOut").onclick = logout }
   }
   function setUser(u){
     try{localStorage.setItem("rv_user", JSON.stringify({name:u.name, email:u.email, picture:u.picture || "", token:u.token || ""}))}catch(e){}
@@ -210,6 +231,7 @@ const RV = (() => {
   }
   function logout(){
     try{localStorage.removeItem("rv_user")}catch(e){}
+    document.body.classList.remove("is-in"); { const o = $("#tabOut"); if(o) o.remove() }
     dropAdmin();
     try{window.google && google.accounts.id.disableAutoSelect()}catch(e){}
     $("#authBox").innerHTML = '<button class="btn btn-dark" id="loginBtn">Masuk</button>';
@@ -229,7 +251,7 @@ const RV = (() => {
     const X = '<button class="close" data-close aria-label="Tutup">×</button>';
     const err = '<p class="auth-err" role="alert"></p>';
     const note = A.note ? `<p class="auth-note">${esc(A.note)}</p>` : "";
-    const gBlock = g ? `<div class="g-wrap" id="gBtn"></div>${m ? '<div class="or"><span>atau pakai email</span></div>' : ""}` : "";
+    const gBlock = g ? `<div class="g-wrap"><span class="g-fake" aria-hidden="true"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.5 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-2.9-.8-4.7s.3-3.3.8-4.7l-7.9-6.1C.9 16.4 0 20.100 0 24s.9 7.600 2.600 10.800l7.900-6.100z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.400-5.700c-2.100 1.400-4.800 2.300-8.500 2.300-6.300 0-11.600-4-13.500-9.800l-7.900 6.100C6.500 42.600 14.600 48 24 48z"/></svg><span>Lanjutkan dengan Google</span></span><div class="g-real" id="gBtn"></div></div>${m ? '<div class="or"><span>atau pakai email</span></div>' : ""}` : "";
 
     if(v === "login" || v === "register"){
       const reg = v === "register";
@@ -284,7 +306,7 @@ const RV = (() => {
   function renderG(){
     const el = $("#gBtn"); if(!el || !gReady) return;
     el.innerHTML = "";
-    google.accounts.id.renderButton(el, {theme:"outline", size:"large", shape:"pill", text:"continue_with", logo_alignment:"center", width:Math.max(200, Math.min(340, el.clientWidth || 300))});
+    google.accounts.id.renderButton(el, {theme:"outline", size:"large", shape:"rectangular", text:"continue_with", logo_alignment:"center", width:Math.max(200, Math.min(400, Math.round(el.parentElement.clientWidth) || 300))});
   }
 
   function authView(v){

@@ -11,14 +11,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1.15.0">
-<link rel="stylesheet" href="admin.css?v=1.15.0">
+<link rel="stylesheet" href="style.css?v=1.18.0">
+<link rel="stylesheet" href="admin.css?v=1.20.0">
+<link rel="stylesheet" href="efek.css?v=1.20.0">
 </head>
 <body class="adm">
 
 <header class="nav">
   <a class="brand" href="index.html" aria-label="ReyVion.id">
-    <svg viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><polygon points="20,2 38,14 20,22" fill="#6C4DFF"/><polygon points="20,2 2,14 20,22" fill="#9A85FF"/><polygon points="2,14 20,22 14,38" fill="#00C2B2"/><polygon points="38,14 20,22 26,38" fill="#FF7A59"/><polygon points="14,38 20,22 26,38" fill="#FFB547"/></svg>
+    <img class="brand-logo" src="logo.svg" width="38" height="32" alt="">
     <span>ReyVion<i>.id</i></span>
   </a>
   <nav class="nav-links" aria-label="Menu"><a href="index.html#tools">Tools</a><a href="index.html#update">Yang baru</a></nav>
@@ -33,10 +34,17 @@
 
 <main class="adm-wrap" id="app" aria-live="polite"><p class="adm-load">Memeriksa akses…</p></main>
 
+<nav class="tabbar adm-bar" aria-label="Menu bawah admin">
+  <a href="index.html"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Beranda</a>
+  <button type="button" id="barRefresh"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 18 17M20 4v7h-7"/></svg>Muat ulang</button>
+  <button type="button" id="barOut" class="tab-out"><svg class="ic" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button>
+</nav>
+<footer class="adm-foot"><button type="button" class="btn btn-line" id="outBtn">Keluar akun</button></footer>
+
 <dialog id="dlg" aria-label="Detail"></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js?v=1.15.0"></script>
-<script src="admin.js?v=1.15.0"></script>
+<script src="admin.js?v=1.20.0"></script>
 </body>
 </html>
