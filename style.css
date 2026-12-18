@@ -239,3 +239,5 @@ dialog input[type=date],dialog input[type=time],dialog input[type=month]{-webkit
     width:100%;max-width:100%;max-height:min(94dvh,calc(var(--vvh,100dvh) - 10px))!important}
   .kb-open .d-f,.kb-open .ke-f,.kb-open .tp-df{padding-bottom:14px!important}
 }
+/* Safari: flex-basis 0 membuat isi popup menciut jadi 0 tinggi. Pakai auto + tinggi minimum. */
+.d-b,.ke-b,.tp-db{flex:1 1 auto!important;min-height:min(120px,40dvh)!important;-webkit-overflow-scrolling:touch}

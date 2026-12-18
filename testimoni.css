@@ -61,7 +61,7 @@ dialog.tp-d[open]{display:flex;flex-direction:column;overflow:hidden;width:min(5
 .tp-dh{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 20px;border-bottom:1px solid var(--line)}
 .tp-dh h2{font-size:1.3rem}
 .tp-dh button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);cursor:pointer}
-.tp-db{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.tp-db{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
 .tp-db>*{flex:none}
 .tp-db .fld input,.tp-db .fld textarea{background:var(--soft)}
 .tp-db .fld small{font-weight:400;color:var(--mute);font-size:.82rem}

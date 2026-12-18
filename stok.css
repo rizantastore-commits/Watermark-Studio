@@ -56,7 +56,7 @@ dialog#dlg[open]{display:flex;flex-direction:column;overflow:hidden;width:min(52
 .d-h{justify-content:space-between;border-bottom:1px solid var(--line)}
 .d-h h2{font-size:1.25rem}.d-h h2:focus{outline:0}
 .d-h button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;flex:none}
-.d-b{flex:1;min-height:0;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+.d-b{flex:1 1 auto;min-height:0;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
 .d-b>*{flex:none}
 .d-f{border-top:1px solid var(--line);padding-bottom:max(14px,env(safe-area-inset-bottom))}
 .d-f .btn{flex:1;padding:12px}

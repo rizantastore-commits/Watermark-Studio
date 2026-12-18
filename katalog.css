@@ -75,7 +75,7 @@ dialog.ke[open]{display:flex;flex-direction:column;overflow:hidden;width:min(540
 .ke-h{justify-content:space-between;border-bottom:1px solid var(--line)}
 .ke-h h2{font-size:1.3rem}
 .ke-h button{width:36px;height:36px;border-radius:50%;border:0;background:var(--soft);cursor:pointer}
-.ke-b{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
+.ke-b{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 20px;display:flex;flex-direction:column;gap:14px}
 .ke-b>*{flex:none}
 .ke-h h2:focus{outline:0}
 .ke-media{display:flex;align-items:center;gap:14px}
