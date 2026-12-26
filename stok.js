@@ -180,6 +180,12 @@
       if((e.target.name === "exp" || e.target.name === "end") && F.elements.dn) F.elements.dn.value = "";
     };
     F.querySelectorAll("input[inputmode=numeric]:not([name=dn]):not([name=count]):not([name=wa]):not([name=mwa])").forEach(el => el.addEventListener("input", () => { const d = el.value.replace(/\D/g, "").slice(0, 11); el.value = d ? Number(d).toLocaleString("id-ID") : "" }));
+    // durasi: angka lama otomatis terblok (tidak tersambung jadi "11"/"130"), dan angka 28 ke atas dianggap hari, bukan bulan
+    const dn = F.elements.dn;
+    if(dn){
+      dn.addEventListener("focus", () => setTimeout(() => dn.select(), 0));
+      dn.addEventListener("input", () => { if(F.elements.du.value === "bulan" && Number(dn.value.replace(/\D/g, "")) >= 28) F.elements.du.value = "hari" });
+    }
     F.onsubmit = e => e.preventDefault();
     const ok = () => { const m = onSave(read()); if(m) err(m); else D.close() };
     F.onkeydown = e => { if(e.key === "Enter" && e.target.tagName === "INPUT"){ e.preventDefault(); ok() } };
